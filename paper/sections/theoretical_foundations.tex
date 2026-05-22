@@ -1,0 +1,117 @@
+% theoretical_foundations.tex
+% Section 2 -- the Phase 1 deliverable.  Pin the operational meaning
+% of dp_min; work out the cross-engine equivalence between core's
+% clamp and core3d's token granularity; verify consistency with
+% upstream PASS audit rows.
+
+\label{sec:theoretical_foundations}
+
+\placeholder{Section body -- write during Phase 1 (theoretical pass).
+Pin $\delta p_\min$'s operational meaning; work out the cross-engine
+equivalence; verify consistency with upstream PASS rows.  At v0.1,
+this section is outline-shaped: definitions seeded, consistency
+checks listed, equivalence question framed.}
+
+\subsection{Operational Definition of $\delta p_\min$}
+\label{subsec:dp_min_definition}
+
+\placeholder{Multiple operational readings of $\delta p_\min$ are
+plausible.  The first job of this section is to commit to one
+explicit reading and verify the others are either equivalent or
+distinguishable.}
+
+\paragraph{Candidate~A: probability floor on continuous amplitudes.}
+A minimum value $\epsilon > 0$ such that, in the continuous-amplitude
+engine \texttt{dcl\_core.core}, any computed probability $p < \epsilon$
+is clamped to $p \mapsto \epsilon$.  Implementation cost: a new
+\texttt{prob\_floor} parameter on the amplitude-update primitives.
+
+\paragraph{Candidate~B: token-budget granularity.}
+A finite integer token budget $N$ such that, in the integer-token
+engine \texttt{dcl\_core.core3d}, the smallest representable
+probability is $1/N$.  Implementation cost: zero -- the engine has
+the property intrinsically.  $\delta p_\min = 1/N$ identifies a
+particular $N$ with a particular $\delta p_\min$.
+
+\paragraph{Candidate~C: phase-quantum floor.}
+A minimum phase increment $\delta \phi$ per tick, with
+$\delta p_\min$ derived as $|1 - \cos \delta\phi|$ or similar.  Tied
+to the joint-tick rule's discretisation of phase rather than
+probability directly.
+
+\paragraph{Candidate~D: momentum-quantum floor.}
+A minimum momentum-amplitude change per tick, derived from
+$\delta p_\min$ via the framework's $|amplitude|^2 = $ probability
+identification.
+
+\paragraph{The choice.}
+\placeholder{Phase~1 deliverable: pick one of A--D as primary.
+Candidates~A and B are the natural fits for the two engines and
+make the 4-cell grid (Section~\ref{sec:numerical_methodology})
+directly readable.  Candidates~C and D are derivative.  Working
+assumption at v0.1: $\delta p_\min$ is the probability floor of
+Candidate~A in \texttt{core}, and is identified with $1/N$
+(Candidate~B) in \texttt{core3d}.  The cross-engine equivalence in
+\S\ref{subsec:cross_engine_equivalence} pins whether this
+identification is physically correct.}
+
+\subsection{Cross-Engine Equivalence}
+\label{subsec:cross_engine_equivalence}
+
+\placeholder{Open question for Phase~1.  Is ``$\delta p_\min = \epsilon$
+clamp in \texttt{core}'' physically equivalent to ``$\delta p_\min =
+1/N$ in \texttt{core3d}''?  Equivalent: the 4-cell grid is a true
+cross-validation.  Not equivalent: cells (1,2) and (2,2) measure
+different things and the paper-text must disentangle them.}
+
+\begin{definition}
+\label{def:cross_engine_equivalence}
+Let $T_\epsilon^{\text{core}}$ be the time-evolution operator on
+\texttt{core} with probability floor $\epsilon$, and let
+$T_N^{\text{core3d}}$ be the time-evolution operator on
+\texttt{core3d} with token budget $N = 1/\epsilon$.  We say the two
+engines are \emph{$\delta p_\min$-equivalent at scale $\epsilon$} if
+there exists an embedding $\iota$ of \texttt{core3d} states into
+\texttt{core} states such that
+$\iota \circ T_N^{\text{core3d}} = T_\epsilon^{\text{core}} \circ \iota$
+on a load-bearing class of initial states.
+\end{definition}
+
+\placeholder{Theorem or counter-example identifying whether the
+equivalence holds.  At v0.1 this is the Phase~1 open question, not
+a resolved result.  Status: \texttt{STUB} (see
+Table~\ref{tab:audit}).}
+
+\subsection{Consistency with Paper~I PASS Audit Rows}
+\label{subsec:consistency_paper_i}
+
+\placeholder{Two Paper~I PASS audit rows must remain valid under
+non-zero $\delta p_\min$.  This subsection verifies each, identifies
+the upper bound on $\delta p_\min$ each imposes, and flags any
+configuration that would invalidate them.}
+
+\paragraph{Hydrogen ground state (\texttt{exp\_12}).}
+Paper~I confirms the Bohr radius and ground-state energy of hydrogen
+to four significant figures.  At what $\delta p_\min$ does the
+recovery break?  That value is the framework-internal upper bound on
+$\delta p_\min$.  Operationalised by
+\texttt{exp\_12\_dp\_min\_sweep.py}; result feeds the
+``\textit{Consistency with Paper~I PASS rows}'' audit row.
+
+\paragraph{Arnold-tongue lock-in (\texttt{exp\_09}).}
+Paper~I confirms the two-session Arnold-tongue lock-in that the
+hydrogen-atom analysis depends on.  Does non-zero $\delta p_\min$
+break the lock-in, narrow the tongue, or leave it unchanged?  The
+distinction matters for impact channel~\#1 (Arnold-tongue width
+floor); operationalised by \texttt{exp\_09\_dp\_min\_floor.py}.
+
+\subsection{Connection to the Joint-Tick Rule}
+\label{subsec:joint_tick_rule}
+
+\placeholder{Paper~I's joint-tick rule advances the two bipartite
+colour classes in synchrony.  Does $\delta p_\min > 0$ require any
+modification to the tick rule (e.g.\ a minimum-$\Delta$-tick
+constraint)?  Open question for Phase~1; resolution informs whether
+the investigation propagates back into Paper~I territory.  Expected
+answer: no modification needed, but verification before Phase~2 is
+prudent.}

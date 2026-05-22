@@ -16,23 +16,22 @@
 %% ---------------------------------------------------------------
 %% TITLE PAGE
 %% ---------------------------------------------------------------
-%% TODO: replace title, subtitle, author, ORCID, email.
-%% TODO: at release time, fill in the \thanks{} block with version,
-%%       Zenodo DOI, GitHub URL, and any series identifier.
 
-\title{Your Paper Title:\\
-       Optional Subtitle on a Second Line%
+\title{Minimum Probability Quantum ($\delta p_\text{min}$) in the\\
+       A=1 Discrete Causal Lattice:\\
+       A Cross-Engine Investigation as Paper~III Prerequisite%
        \thanks{Version 0.1-DRAFT.
-       %% Fill in at release time:
+       \href{https://github.com/JackDMenendez/dcl-delta-p-min}%
+            {GitHub: JackDMenendez/dcl-delta-p-min}.
+       %% Fill in at release time (conditional on Phase 4 publication decision):
        %% \href{https://doi.org/10.5281/zenodo.XXXXXXXX}%
        %%      {DOI: 10.5281/zenodo.XXXXXXXX}.
-       %% \href{https://github.com/USER/REPO}%
-       %%      {GitHub: USER/REPO}.
-       Pre-release draft; DOI to be assigned.}}
-\author{Author Name\\
-        \small City, State\\
-        \small ORCID: \href{https://orcid.org/0000-0000-0000-0000}{0000-0000-0000-0000}\\
-        \small \href{mailto:author@example.com}{author@example.com}}
+       Pre-release draft; DOI to be assigned if and when the Phase 4
+       publication decision warrants external deposit.}}
+\author{Jack Menendez\\
+        \small Independent Scholar, Eugene, OR\\
+        \small ORCID: \href{https://orcid.org/0009-0003-1166-307X}{0009-0003-1166-307X}\\
+        \small \href{mailto:jackdmenendez@gmail.com}{jackdmenendez@gmail.com}}
 \date{\today}
 
 \begin{document}
@@ -49,16 +48,42 @@ repository: MIT License.
 \medskip
 \noindent\textbf{Data availability.}  Numerical experiments, data
 files, and the LaTeX source for this paper are publicly available at
-\href{https://github.com/USER/REPO}%
-     {\nolinkurl{github.com/USER/REPO}}.
-%% At release time, point to the tag and the Zenodo DOI:
+\href{https://github.com/JackDMenendez/dcl-delta-p-min}%
+     {\nolinkurl{github.com/JackDMenendez/dcl-delta-p-min}}.
+%% At release time (if Phase 4 warrants external publication):
 %% The exact commit corresponding to this release is the vX.Y tag,
 %% archived at
 %% \href{https://doi.org/10.5281/zenodo.XXXXXXXX}%
 %%      {\nolinkurl{doi:10.5281/zenodo.XXXXXXXX}}.
 
 \medskip
-\noindent\textbf{Keywords.}  keyword one; keyword two; keyword three.
+\noindent\textbf{Series position.}  Investigation-hub repository of
+the A=1 Discrete Causal Lattice (DCL) series.  \emph{Blocking
+prerequisite for Paper~III v1.0 deposit}
+(\texttt{dcl-paper-03-tidal-ionization}): Paper~III's quantum Roche
+limit $M_\text{min}(d) = \Delta\omega_\text{tongue} \cdot d^3 / R_1$
+has multiple load-bearing places where a non-zero $\delta p_\min$
+could enter materially; this investigation resolves the question in
+advance.  Upstream of Paper~I (\emph{Geometry First},
+doi:10.5281/zenodo.20078529) as the source-of-record for `exp_09`
+(Arnold-tongue width) and `exp_12` (hydrogen ground state) -- both
+PASS rows that this investigation must not invalidate.  Motivates
+adding a \texttt{prob\_floor} parameter to
+\texttt{dcl\_core.core} (planned dcl-core v0.2.0 release).
+
+\medskip
+\noindent\textbf{Status legend (used throughout, including the audit
+table in Section~\ref{sec:introduction}).}  \texttt{PASS} -- derivation
+complete or experiment confirms the claim to stated precision.
+\texttt{PART} -- mechanism demonstrated, full quantitative match
+pending; specific gaps documented in the evidence column.
+\texttt{STUB} -- analytical result with no full proof yet, or planned
+experiment not yet run.  \texttt{FAIL} -- tested and disconfirmed.
+
+\medskip
+\noindent\textbf{Keywords.}  discrete causal lattice; probability
+quantum; Arnold-tongue width; quantum Roche limit; tidal ionization;
+continuous-amplitude vs integer-token engines; Hilbert's sixth problem.
 
 \newpage
 
@@ -66,35 +91,36 @@ files, and the LaTeX source for this paper are publicly available at
     \input{sections/abstract}
 \end{abstract}
 
-%% ---------------------------------------------------------------
-%% RELEASE NOTES (only at release time)
-%% ---------------------------------------------------------------
-%% \bigskip
-%% \noindent\textbf{Release notes for vX.Y (since vX.Y-1).}
-%% \begin{itemize}
-%% \item Item 1.
-%% \item Item 2.
-%% \end{itemize}
-
-%% \emph{Status legend used throughout.}  \texttt{PASS} / \texttt{PART}
-%% / \texttt{STUB} / \texttt{FAIL} -- see Table~\ref{tab:audit}.
-
 \newpage
 \tableofcontents
 \newpage
 
 %% ============================================================
-%% PART I: <name>
+%% PART I: MOTIVATION AND METHODOLOGY
 %% ============================================================
 \section{Introduction}
 \input{sections/introduction}
 
-\section{A Section Showing the Patterns}
-\input{sections/section_template}
+\section{Theoretical Foundations of \texorpdfstring{$\delta p_\text{min}$}{δp\_min}}
+\input{sections/theoretical_foundations}
 
-%% Add more \section{...} \input{sections/...} blocks as needed.
-%% Group with comment dividers (e.g., "PART II: DYNAMICS") to keep
-%% main.tex skimmable as the paper grows.
+\section{Numerical Methodology: the 4-Cell Grid}
+\input{sections/numerical_methodology}
+
+%% ============================================================
+%% PART II: RESULTS
+%% ============================================================
+\section{Results}
+\input{sections/results_4cell_grid}
+
+\section{Observational Signatures}
+\input{sections/observational_signatures}
+
+%% ============================================================
+%% PART III: DOWNSTREAM PROPAGATION
+%% ============================================================
+\section{Paper~III Stance and Downstream Propagation}
+\input{sections/paper_iii_stance}
 
 \section{Conclusion}
 \input{sections/conclusion}
@@ -106,6 +132,12 @@ files, and the LaTeX source for this paper are publicly available at
 %% APPENDICES
 %% ============================================================
 \appendix
+
+\section{Symbols}
+\input{sections/symbols}
+
+\section{Terms}
+\input{sections/terms}
 
 \section{Code and Data}
 \input{sections/code_and_data}

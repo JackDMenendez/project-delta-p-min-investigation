@@ -1,12 +1,12 @@
 % ============================================================
 % audit_table.tex
 %
-% A "system audit" table mapping the paper's claims to the evidence
-% backing each one.  This is *the* canonical source of truth for which
-% claims are PASS / PART / STUB / FAIL --- prose elsewhere in the paper
+% A "system audit" table mapping the investigation's claims to the
+% evidence backing each one.  This is *the* canonical source of truth
+% for which claims are PASS / PART / STUB / FAIL --- prose elsewhere
 % should not contradict it.
 %
-% Status semantics (paste into the abstract or front-matter as well):
+% Status semantics (also stated in the front-matter of main.tex):
 %   PASS  -- derivation complete or experiment confirms the claim to
 %            stated precision.
 %   PART  -- mechanism demonstrated, full quantitative match pending;
@@ -15,7 +15,7 @@
 %            or planned experiment not yet run.
 %   FAIL  -- tested and disconfirmed.
 %
-% Use \texttt{} for code/experiment names and file paths inside cells.
+% Use \texttt{} for code/repo names and file paths inside cells.
 % Long cells are fine -- the column widths are tuned for prose.
 % ============================================================
 
@@ -25,9 +25,14 @@
 \setlength{\tabcolsep}{4pt}
 \renewcommand{\arraystretch}{0.95}
 \begin{longtable}{@{}p{2.6cm}p{3.8cm}p{3.2cm}p{4.4cm}p{1.0cm}@{}}
-\caption{\small System audit: paper claims mapped to supporting
-derivations and experiments.  Status semantics in the front-matter
-(\texttt{PASS} / \texttt{PART} / \texttt{STUB} / \texttt{FAIL}).}
+\caption{\small System audit: investigation claims mapped to
+supporting derivations and experiments.  Status semantics in the
+front-matter (\texttt{PASS} / \texttt{PART} / \texttt{STUB} /
+\texttt{FAIL}).  Rows tagged ``inherited'' are upstream-of-record in
+Paper~I and act as \emph{guardrails} -- this investigation may
+measure their dependence on $\delta p_\min$ but may not silently
+downgrade them.  Rows tagged ``Phase~N'' are
+investigation-internal coverage rows for that phase.}
 \label{tab:audit_caption} \\
 \hline
 \textbf{Claim} & \textbf{Mechanism} & \textbf{Continuum / formal limit} & \textbf{Evidence} & \textbf{Status} \\
@@ -47,20 +52,70 @@ derivations and experiments.  Status semantics in the front-matter
 \hline
 \endlastfoot
 
-% ── Example row 1 (replace with a real claim) ───────────────────────
-Example claim, fully derived
-    & One-line summary of the mechanism
-    & The standard / continuum statement it reduces to
-    & Derived analytically (\S\ref{subsec:cross_ref_example}, Eq.~\ref{eq:example_identity})
+% ── Inherited guardrails from Paper I ──────────────────────────────
+Hydrogen as joint two-session Arnold-tongue lock-in \emph{(guardrail, Paper~I)}
+    & Joint-tick rule + Arnold-tongue width $\Delta\omega_\text{tongue}$
+    & The Bohr atom in the continuum limit
+    & Paper~I \texttt{exp\_12}, doi:10.5281/zenodo.20078529
     & \texttt{PASS} \\
 
-% ── Example row 2 (replace with a real claim) ───────────────────────
-Example claim, partial evidence
-    & One-line summary
-    & The target statement
-    & \texttt{exp\_XX}: describe the gap concretely (e.g.\ ``mechanism
-      reproduced; quantitative match pending higher-resolution run'')
-    & \texttt{PART} \\
+Gradient detuning breaks joint resonance \emph{(guardrail, Paper~I)}
+    & Tidal $\Delta\omega \sim M R_1/d^3$ exceeds $\Delta\omega_\text{tongue}$
+    & Classical Roche limit at one level of description
+    & Paper~I \texttt{notes/plasma\_as\_gravitational\_ionization.md}
+    & \texttt{PASS} \\
+
+% ── Phase 1: theoretical pass ──────────────────────────────────────
+Operational meaning of $\delta p_\min$ pinned (Phase~1)
+    & Choose one of Candidates~A-D (\S\ref{subsec:dp_min_definition})
+    & N/A (definitional)
+    & \S\ref{sec:theoretical_foundations} (paper-text decision pending)
+    & \texttt{STUB} \\
+
+Consistency with Paper~I PASS rows under non-zero $\delta p_\min$ (Phase~1)
+    & Re-evaluate \texttt{exp\_12} (hydrogen Bohr) under $\delta p_\min$ sweep; identify the upper bound where recovery breaks
+    & Continuum-limit assumption of Paper~I
+    & \texttt{exp\_12\_dp\_min\_sweep} (script in place; runtime evidence pending first run)
+    & \texttt{STUB} \\
+
+Cross-engine equivalence: \texttt{core} clamp $\leftrightarrow$ \texttt{core3d} $1/N$ (Phase~1)
+    & Definition~\ref{def:cross_engine_equivalence} of $\delta p_\min$-equivalence at scale $\epsilon$
+    & N/A (architectural / definitional)
+    & \S\ref{subsec:cross_engine_equivalence}; theorem or counter-example pending
+    & \texttt{STUB} \\
+
+% ── Phase 2: numerical probe ───────────────────────────────────────
+4-cell grid on $g_\text{crit}$ (Phase~2)
+    & Sweep $\delta p_\min$ in cell (1,2) and (2,2); compare to cells (1,1) and (2,1)
+    & $g_\text{crit}(\delta p_\min)$ flat -> Outcome~A; monotone shift -> Outcome~B/C
+    & \texttt{exp\_18\_dp\_min\_grid} (script in place; runtime evidence pending)
+    & \texttt{STUB} \\
+
+4-cell grid on $T_\text{escape}(g)$ (Phase~2)
+    & Sweep $\delta p_\min$ across all four cells; measure $T_\text{escape}(g, \delta p_\min)$
+    & Continuum Paper~III prediction at $\delta p_\min \to 0$
+    & \texttt{exp\_18\_dp\_min\_grid} (script in place; runtime evidence pending)
+    & \texttt{STUB} \\
+
+Arnold-tongue width floor (Phase~2)
+    & $\Delta\omega_\text{tongue}(\delta p_\min)$ measured directly on the 4-cell grid
+    & Paper~I's measured $\Delta\omega_\text{tongue}$ at $\delta p_\min \to 0$
+    & \texttt{exp\_09\_dp\_min\_floor} (script in place; runtime evidence pending)
+    & \texttt{STUB} \\
+
+% ── Phase 3: observational signatures (parallel, non-blocking) ─────
+Observational signature paths for $\delta p_\min$ \emph{(Phase~3; non-blocking for Paper~III v1.0)}
+    & Survey of CMB small-angular modes; quantum precision tests; single-photon counting
+    & External-physics constraint on $\delta p_\min$
+    & \texttt{notes/dp\_min\_observational.md} (planned)
+    & \texttt{STUB} \\
+
+% ── Phase 4: stance decision ───────────────────────────────────────
+Paper~III stance decision (Phase~4)
+    & Synthesise Phase~1-2 outcomes into one of Outcomes~A-D (\S\ref{subsec:four_outcomes})
+    & N/A (decision row)
+    & \S\ref{sec:paper_iii_stance} (decision pending Phase~1-2 outcomes)
+    & \texttt{STUB} \\
 
 \hline
 \end{longtable}

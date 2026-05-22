@@ -1,0 +1,83 @@
+% results_4cell_grid.tex
+% Section 4 -- the Phase 2 deliverable.  Stub-shaped at v0.1; will
+% be filled in once exp_09 / exp_12 / exp_18 have run across the
+% 4-cell grid.
+
+\label{sec:results_4cell_grid}
+
+\placeholder{Section body -- write during Phase~2.  Report the
+4-cell-grid results for each of the three experiments; identify
+which audit-table rows flip from \texttt{STUB} to \texttt{PASS} /
+\texttt{PART} / \texttt{FAIL}; characterise the cross-engine
+agreement (or disagreement).}
+
+\subsection{Hydrogen Bohr-Radius Stability (\texttt{exp\_12} Sweep)}
+\label{subsec:results_exp12}
+
+\placeholder{Subsection body -- report
+$E_n(\delta p_\min)$ and $r_\text{Bohr}(\delta p_\min)$ across the
+4-cell grid.  Identify the upper-bound $\delta p_\min^\text{max}$
+above which the Paper~I PASS audit row fails to recover.  This is
+the framework-internal upper bound on $\delta p_\min$ -- a result
+of independent interest regardless of the rest of the
+investigation.}
+
+\subsection{Arnold-Tongue Width (\texttt{exp\_09} Sweep)}
+\label{subsec:results_exp09}
+
+\placeholder{Subsection body -- report
+$\Delta\omega_\text{tongue}(\delta p_\min)$ across the 4-cell grid.
+The key question: does $\Delta\omega_\text{tongue}$ have a
+$\delta p_\min$-set floor?  If yes, impact channel~\#1 fires:
+$\delta p_\min$ enters the quantum Roche limit as a multiplicative
+prefactor.  If no, the Roche limit formula is unchanged by
+$\delta p_\min$ at this order.}
+
+\subsection{Tidal-Ionization Grid (\texttt{exp\_18} Sweep)}
+\label{subsec:results_exp18}
+
+\placeholder{Subsection body -- report $g_\text{crit}(\delta p_\min)$
+and $T_\text{escape}(g, \delta p_\min)$ across the 4-cell grid.
+Cell-by-cell:}
+
+\paragraph{Cell (1,1) -- \texttt{core}, $\delta p_\min \approx 0$
+(baseline).}
+\placeholder{$T_\text{escape}(g)$ curve and $g_\text{crit}$
+extraction.  This is the original Paper~III prediction; its agreement
+with Paper~III's stated $g_\text{crit} \approx 0.016$ is itself an
+audit signal (consistency with the inherited \texttt{exp\_18} script).}
+
+\paragraph{Cell (1,2) -- \texttt{core}, $\delta p_\min > 0$.}
+\placeholder{Sweep $\epsilon$ from $10^{-10}$ to $1/4$ on the
+\texttt{prob\_floor} parameter.  Report $g_\text{crit}(\epsilon)$.}
+
+\paragraph{Cell (2,1) -- \texttt{core3d}, large $N$.}
+\placeholder{Approaches continuous limit; should agree with
+cell~(1,1) up to engine-architecture differences (Bresenham residual
+vs floating-point amplitude).  Disagreement signals engine
+non-equivalence even at $\delta p_\min \to 0$.}
+
+\paragraph{Cell (2,2) -- \texttt{core3d}, small/moderate $N$.}
+\placeholder{Intrinsic $\delta p_\min = 1/N$.  Report
+$g_\text{crit}(N)$; compare to cell~(1,2)'s $g_\text{crit}(\epsilon)$
+at matched $\delta p_\min$ values.  Agreement confirms cross-engine
+equivalence (\S\ref{subsec:cross_engine_equivalence}); disagreement
+disconfirms it.}
+
+\subsection{Cross-Engine Comparison}
+\label{subsec:cross_engine_comparison}
+
+\placeholder{Synthesise the cell~(1,2) vs cell~(2,2) comparison: do
+the two engines produce the same $g_\text{crit}(\delta p_\min)$
+curve at matched $\delta p_\min$ values?  This is the empirical
+test of the cross-engine equivalence definition
+(Definition~\ref{def:cross_engine_equivalence}).}
+
+\subsection{Summary: Which Audit Rows Flip}
+\label{subsec:results_audit_flips}
+
+\placeholder{Summarise which rows in Table~\ref{tab:audit} flip from
+\texttt{STUB} to \texttt{PASS} / \texttt{PART} / \texttt{FAIL} as
+Phase~2 evidence lands.  The Phase~4 stance decision
+(\S\ref{sec:paper_iii_stance}) uses this summary as its primary
+input.}

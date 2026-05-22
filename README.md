@@ -1,119 +1,117 @@
-# Paper + Experiment Template (full-stack)
+# dcl-delta-p-min
 
-A starting scaffold for a research paper that ships with companion
-numerical experiments, derived from the *Geometry First* (A=1
-Discrete Causal Lattice) project's infrastructure. Use this when the
-paper's claims are operationally defined by code that runs and
-produces verifiable output. For pure-theory papers without
-experiments, use the paper-only sibling template instead.
+*Minimum Probability Quantum ($\delta p_\min$) in the A=1 Discrete
+Causal Lattice: a Cross-Engine Investigation as Paper III Prerequisite.*
 
-## Click "Use this template" on GitHub
+Investigation-hub repository in the A=1 Discrete Causal Lattice (DCL)
+series.  Houses the theoretical-pass writing, the 4-cell-grid numerical
+experiments, and the paper-shaped writeup of the $\delta p_\min$
+investigation -- a *blocking prerequisite* for Paper III v1.0 deposit.
 
-This repo is configured as a GitHub Template Repository. From the
-GitHub web UI on the template's page, click **Use this template ->
-Create a new repository**, then `git clone` the new repo locally.
+## Why this repo exists
 
-## What you get
+Paper III's central result -- the quantum Roche limit
+$M_\text{min}(d) = \Delta\omega_\text{tongue} \cdot d^3 / R_1$ -- has
+multiple load-bearing places where a non-zero minimum probability
+quantum $\delta p_\min$ could enter materially.  Five impact channels
+are documented in
+[`notes/dp_min_impact_channels.md`](notes/dp_min_impact_channels.md);
+the most direct is the possibility that $\Delta\omega_\text{tongue}$
+itself has a $\delta p_\min$-set floor, in which case $\delta p_\min$
+appears as a multiplicative factor in the Roche limit formula.
 
-```
-.
-+-- paper/                        (LaTeX paper -- same shell as the paper-only template)
-|   +-- main.tex                 -- title page, front matter, section wiring
-|   +-- macros/                  -- packages.tex, commands.tex
-|   +-- sections/                -- placeholders + 1 exemplar (introduction.tex)
-|   |   +-- audit_table.tex      -- longtable seed, two example rows
-|   +-- figures/                 -- example_figure.tex fragment + README
-|   +-- paper-bib/references.bib -- BibTeX seed
-+-- src/
-|   +-- core/                    -- framework primitives (README only)
-|   +-- experiments/             -- one exemplar (exp_00_example.{py,md})
-|   |   +-- README.md            -- conventions
-|   |   +-- EXPERIMENTS.md       -- index of experiments
-|   |   +-- makefile             -- per-experiment make targets
-|   +-- utilities/               -- figure generators, verification scripts
-+-- tests/
-|   +-- test_example.py          -- exemplar pytest unit test
-+-- data/
-|   +-- README.md                -- data-file conventions
-+-- notes/                        -- working theoretical notes
-+-- release_notes/                -- per-version change log + Release body
-+-- .claude/agents/claim-auditor.md  -- read-only audit agent
-+-- audit_universe.py             -- master PASS/STUB/FAIL audit (parses audit_table.tex + data/*.log)
-+-- audit_universe.md             -- companion doc explaining the audit model
-+-- virtual-env-requirements.txt  -- Python dependencies (read by make env and by the wcde repo-setup.sh bootstrap)
-+-- CLAUDE.md                     -- project memory for Claude Code
-+-- CITATION.cff                  -- machine-readable citation
-+-- LICENSE                       -- MIT
-+-- makefile common.mak           -- root build (paper + tests + experiments)
-+-- build.sh build.cmd            -- platform wrappers around make
-+-- setup.sh setup.cmd            -- create venv + install requirements
-+-- .gitignore .gitattributes .gitmessage
-```
+Publishing Paper III v1.0 with $\delta p_\min$ implicit risks a
+$\delta p_\min$-aware correction six months later.  This investigation
+resolves the question in advance.
 
-## First steps after creating your repo
+## What the investigation does
 
-1. **Search-and-replace the placeholders** in:
-   - `paper/main.tex` -- title, author, ORCID, email, repo URL
-   - `paper/macros/packages.tex` -- pdftitle, pdfauthor, pdfsubject,
-     pdfkeywords
-   - `CITATION.cff` -- title, author, ORCID, repo URL
-   - `LICENSE` -- year and copyright holder
-   - `CLAUDE.md` -- short title, current status block
-   - `README.md` (this file) -- replace with your project's own README
-2. **Set up the environment** (creates `.venv`, installs requirements):
-   ```sh
-   ./setup.sh                  # POSIX / MSYS2 UCRT64 on Windows
-   setup.cmd                   # Windows cmd / PowerShell
-   ```
-3. **Sanity-check the toolchain**:
-   ```sh
-   ./build.sh tests            # pytest against tests/
-   ./build.sh paper            # pdflatex 3-pass + bibtex
-   python -u src/experiments/exp_00_example.py
-   python audit_universe.py    # PASS/STUB/FAIL roll-up
-   ```
-4. **Replace the exemplars** with the first real piece of the paper:
-   - the introduction (`paper/sections/introduction.tex`)
-   - the first experiment (`src/experiments/exp_00_example.{py,md}`)
-   - the audit-table rows in `paper/sections/audit_table.tex`
-5. **Each new experiment** gets three things in lock-step: a row in
-   `paper/sections/audit_table.tex`, a `.py` script + `.md` companion
-   doc in `src/experiments/`, and an entry in `audit_universe.py` and
-   `src/experiments/EXPERIMENTS.md`. The `claim-auditor` agent under
-   `.claude/agents/` flags prose that drifts out of sync with the
-   audit table.
+The investigation runs over both `dcl_core` engines, in a 4-cell grid:
 
-## Build requirements
+|                                  | $\delta p_\min \approx 0$ (baseline)         | $\delta p_\min > 0$                                  |
+|---|---|---|
+| **`dcl_core.core`** (continuous-amplitude) | current baseline (no clamp)       | exp_18 with new `prob_floor=\epsilon` parameter |
+| **`dcl_core.core3d`** (integer-token)      | large token budget $N \to \infty$ | small/moderate $N$ → intrinsic $\delta p_\min = 1/N$ |
 
-- GNU Make >= 4.3 (the stock Windows port is too old; on Windows use
-  MSYS2 UCRT64 with `pacman -S make`).
-- Python 3 with `venv` (created by `setup.sh` / `setup.cmd`).
-- `pdflatex` + `bibtex` (TeX Live or MiKTeX).
+`dcl_core.core3d` is a *natural laboratory* for non-zero $\delta p_\min$
+-- the floor is intrinsic, not patched in.
 
-## Running experiments
+## Investigation program (4 phases)
 
-A single experiment:
+1. **Theoretical pass** (~1-2 days).  Pin $\delta p_\min$'s precise
+   operational meaning; verify consistency with already-`PASS` audit
+   rows in upstream papers (exp_12 hydrogen Bohr radius, exp_09
+   Arnold-tongue width -- neither may become FAIL under non-zero
+   $\delta p_\min$); work out the cross-engine equivalence between
+   `core`'s clamp and `core3d`'s token granularity.
+2. **Numerical probe** (~3-5 days).  Run the 4-cell grid; sweep
+   $\delta p_\min$ from $10^{-10}$ to $1/4$; measure $g_\text{crit}$,
+   $T_\text{escape}(g)$, and exp_12's hydrogen-ground-state recovery
+   as a function of $\delta p_\min$.
+3. **Observational signatures** (parallel, non-blocking).  Identify
+   experiments that could pin $\delta p_\min$ externally -- CMB
+   small-angular scales, quantum precision tests, single-photon
+   counting.
+4. **Paper III stance decision and revision**.  Decide Paper III's
+   framing: incorporate $\delta p_\min$ as a parameter, or assume
+   $\delta p_\min \to 0$ with a footnote.  Revise Paper III audit
+   table and paper-text accordingly; bump `dcl_core` pin to the
+   v0.2.0 (or equivalent) tag.
+
+## Role in the series
+
+| Repo | Relationship |
+|---|---|
+| [`dcl`](https://github.com/JackDMenendez/dcl) | Paper I -- *Geometry First*.  Source-of-record for `exp_09` (Arnold-tongue width) and `exp_12` (hydrogen Bohr).  Already PASS; must not become FAIL under non-zero $\delta p_\min$. |
+| [`dcl-paper-03-tidal-ionization`](https://github.com/JackDMenendez/dcl-paper-03-tidal-ionization) | Paper III -- **blocked by this investigation**.  v1.0 deposit waits on Phase 1-2 outcomes here. |
+| [`dcl-core`](https://github.com/JackDMenendez/dcl-core) | Engine.  This investigation motivates adding a `prob_floor` parameter to `dcl_core.core`; new minor release (e.g. v0.2.0) coordinates with Phase 2. |
+| [`dcl-mathematics`](https://github.com/JackDMenendez/dcl-mathematics) | If $\delta p_\min$ enters the discrete-to-continuum limit structurally, this hub's findings feed Sections 7-8 of `dcl-mathematics`. |
+| `dcl-discrete-probability` (planned) | The discrete-probability paper plausibly fixes $\delta p_\min$'s natural value via a token-conservation constraint.  This investigation surfaces $\delta p_\min$ as load-bearing; the discrete-probability paper pins the number. |
+
+## Status
+
+`v0.1-DRAFT` -- scaffolded from
+[`dcl-paper-experiment-template`](https://github.com/JackDMenendez/dcl-paper-experiment-template).
+Audit table seeded with the 4-cell-grid STUB rows; experiment-script
+stubs in place; notes migrated from Paper III's draft.  Phase 1
+(theoretical pass) is the next concrete action.  See
+[`CLAUDE.md`](CLAUDE.md) for the current-status block and audit-row
+status.
+
+## Build and run
+
 ```sh
-python -u src/experiments/exp_00_example.py
-```
+# Set up venv + install dependencies (numpy + dcl_core via git pin)
+./setup.sh                       # POSIX / MSYS2 UCRT64 on Windows
+setup.cmd                        # Windows cmd / PowerShell
 
-The whole suite, with PASS/STUB/FAIL summary:
-```sh
+# Sanity check
+./build.sh tests                 # pytest against tests/
+./build.sh paper                 # pdflatex 3-pass + bibtex
+
+# Experiments (Phase 2; require dcl_core v0.2.0+ with prob_floor)
+python -u src/experiments/exp_09_dp_min_floor.py \
+    | tee data/exp_09_dp_min_floor.log
+python -u src/experiments/exp_12_dp_min_sweep.py \
+    | tee data/exp_12_dp_min_sweep.log
+python -u src/experiments/exp_18_dp_min_grid.py \
+    | tee data/exp_18_dp_min_grid.log
+
+# Master audit roll-up
 python audit_universe.py
 ```
-
-The `make experiments` target delegates to `src/experiments/makefile`
-where individual targets (`make -C src/experiments exp_NN`) are wired
-up. Many experiments take hours to days to run -- prefer named
-targets to the suite-level `all`.
-
-## Release flow
-
-See `release_notes/README.md`. Short version: deposit on Zenodo
-first to get the DOI, *then* commit the version bump. The DOI is part
-of the title-page `\thanks{}` block and `CITATION.cff`.
 
 ## License
 
 Paper text and figures: CC BY 4.0.
-Source (this scaffolding): MIT (see `LICENSE`).
+Source: MIT (see [`LICENSE`](LICENSE)).
+
+## Citing this investigation
+
+See [`CITATION.cff`](CITATION.cff).  Until v1.0 Zenodo deposit (if
+the Phase 4 decision warrants one):
+
+> Menendez, J. (2026).  *Minimum Probability Quantum ($\delta p_\min$)
+> in the A=1 Discrete Causal Lattice: a Cross-Engine Investigation*,
+> v0.1-DRAFT.  Investigation hub of the A=1 Discrete Causal Lattice
+> series.  GitHub: `JackDMenendez/dcl-delta-p-min`.

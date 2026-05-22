@@ -1,0 +1,112 @@
+% numerical_methodology.tex
+% Section 3 -- the Phase 2 setup.  4-cell grid design; engine
+% descriptions; experiment-script mapping; parameter sweeps; what
+% counts as PASS/PART/FAIL per audit row.
+
+\label{sec:numerical_methodology}
+
+\placeholder{Section body -- write during Phase~2 setup.  Lay out
+the 4-cell-grid design, the two engines' API surfaces, the parameter
+sweep design, and the success criteria for each audit-table row.}
+
+\subsection{The 4-Cell Grid}
+\label{subsec:four_cell_grid}
+
+The investigation runs over two engines crossed with two
+$\delta p_\min$ regimes:
+
+\begin{center}
+\begin{tabular}{l|l|l}
+& $\delta p_\min \approx 0$ & $\delta p_\min > 0$ \\
+\hline
+\texttt{dcl\_core.core} & cell (1,1): baseline (no clamp) & cell (1,2): \texttt{prob\_floor=$\epsilon$} \\
+\texttt{dcl\_core.core3d} & cell (2,1): large $N$ & cell (2,2): small/moderate $N$
+\end{tabular}
+\end{center}
+
+Each cell receives a complete sweep of every experiment script
+(\S\ref{subsec:experiments}), producing $4 \times 3 = 12$ data
+records.  Cross-cell comparisons drive the audit-row evaluations
+(Table~\ref{tab:audit}, rows 4--7).
+
+\subsection{Engine: \texttt{dcl\_core.core} (continuous-amplitude)}
+\label{subsec:engine_core}
+
+\placeholder{Continuous-amplitude engine -- Paper~I's original port.
+Amplitudes are floating-point complex numbers; probabilities are
+$|amplitude|^2$.  Without a clamp, the engine can drive amplitudes
+to arbitrarily small values; \texttt{prob\_floor} (introduced in
+\texttt{dcl-core v0.2.0+}) clamps the per-site probability at
+$\epsilon$.}
+
+\paragraph{Primitives consumed.}
+\texttt{OctahedralLattice}, \texttt{CausalSession},
+\texttt{PhaseOscillator}, \texttt{UnityConstraint},
+\texttt{TickScheduler}.
+
+\paragraph{$\delta p_\min$ implementation.}
+\texttt{prob\_floor=$\epsilon$} parameter on the amplitude-update
+step.  When $|amplitude|^2 < \epsilon$, the amplitude is renormalised
+so that $|amplitude|^2 = \epsilon$ exactly.  Phase is preserved.
+
+\subsection{Engine: \texttt{dcl\_core.core3d} (integer-token)}
+\label{subsec:engine_core3d}
+
+\placeholder{Integer-token engine -- new design with Bresenham
+residual / fractional-bit carry.  Probability is represented as an
+integer token count divided by a fixed budget $N$.  The smallest
+non-zero probability is $1/N$; $\delta p_\min$ is intrinsic to the
+choice of $N$.}
+
+\paragraph{Primitives consumed.}
+\texttt{BipartiteLattice}, \texttt{DiscreteCausalSession},
+\texttt{HopOperator}, \texttt{BresenhamResidual},
+\texttt{TickScheduler}.
+
+\paragraph{$\delta p_\min$ implementation.}
+Setting $N$ at session construction time fixes $\delta p_\min = 1/N$.
+``Large $N$'' approaches the continuous limit (large $N$ -> small
+$\delta p_\min$); ``small/moderate $N$'' makes $\delta p_\min$ a
+non-negligible fraction of the total probability mass.
+
+\subsection{Experiment Scripts}
+\label{subsec:experiments}
+
+Three experiments cover the audit-table rows.  Each script is
+parametrised over the engine choice and over a sweep of
+$\delta p_\min$ values; outputs land in \texttt{data/<exp\_id>*.log}
+and \texttt{data/<exp\_id>*.npy}.  See
+\texttt{src/experiments/EXPERIMENTS.md} for the index.
+
+\paragraph{\texttt{exp\_09\_dp\_min\_floor.py}.}
+Re-runs Paper~I's Arnold-tongue-width measurement (\texttt{exp\_09})
+across the 4-cell grid.  Measures
+$\Delta\omega_\text{tongue}(\delta p_\min)$.  Tests impact
+channel~\#1 (Arnold-tongue width floor).  Companion audit row:
+``\textit{Arnold-tongue width floor (Phase~2)}''.
+
+\paragraph{\texttt{exp\_12\_dp\_min\_sweep.py}.}
+Re-runs Paper~I's hydrogen-Bohr-radius measurement (\texttt{exp\_12})
+across the 4-cell grid.  Sweeps $\delta p_\min$ from $10^{-10}$ to
+$1/4$; finds the largest $\delta p_\min$ at which the Bohr radius is
+still recoverable within the Paper~I tolerance.  Companion audit
+row: ``\textit{Consistency with Paper~I PASS rows under non-zero
+$\delta p_\min$ (Phase~1)}''.
+
+\paragraph{\texttt{exp\_18\_dp\_min\_grid.py}.}
+The 4-cell grid version of Paper~III's tidal-ionization experiment
+(\texttt{exp\_18}).  Measures $g_\text{crit}(\delta p_\min)$ and
+$T_\text{escape}(g, \delta p_\min)$.  Companion audit rows:
+``\textit{4-cell grid on $g_\text{crit}$ (Phase~2)}'' and
+``\textit{4-cell grid on $T_\text{escape}(g)$ (Phase~2)}''.
+
+\subsection{Success Criteria}
+\label{subsec:success_criteria}
+
+\placeholder{Per-audit-row success criteria -- what counts as
+\texttt{PASS} vs \texttt{PART} vs \texttt{FAIL}.  At v0.1 these are
+stub-shaped; Phase~2 setup work pins them precisely before
+experiments run.  Key principle: a \texttt{FAIL} on a guardrail row
+(Paper~I inheritance) is not just a failure of this investigation
+-- it is a falsification of Paper~I within the investigation's probed
+$\delta p_\min$ range.  Such a finding is escalated, not absorbed.}

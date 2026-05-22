@@ -1,46 +1,153 @@
 <!-- markdownlint-disable MD022 MD025 MD033 MD060 -->
 # CLAUDE.md -- Working Brief for Claude Code
 
-> Project: <PAPER SHORT TITLE>
+> Project: `dcl-delta-p-min` -- *Minimum Probability Quantum
+> ($\delta p_\min$) in the A=1 Discrete Causal Lattice: a Cross-Engine
+> Investigation as Paper III Prerequisite*
 
-This file is the project memory for Claude Code. Keep it updated so a
-new conversation can continue work without the full chat history.
-
-The structure below is a starting point: replace the placeholder
-sections with project-specific content as the work develops, and keep
-the **CURRENT STATUS** block at the top up to date.
+This file is the project memory for Claude Code.  Keep it updated so
+a new conversation can continue work without the full chat history.
 
 ---
 
-## CURRENT STATUS (YYYY-MM-DD) -- vX.Y-DRAFT
+## CURRENT STATUS (2026-05-21) -- v0.1-DRAFT
 
-One- or two-paragraph summary of where the project is right now:
+Repository freshly provisioned on 2026-05-21 from
+`dcl-paper-experiment-template`.  Investigation-hub shape (paper +
+companion experiments + audit table from day one); publication
+decision deferred to Phase 4 stance decision.
 
-- What the headline claim of the paper currently is.
-- What experiments / derivations are in progress vs.\ blocked.
-- Which audit-table rows are PASS / PART / STUB / FAIL.
-- What the next concrete action is (the smallest next step that
-  unsticks the project).
+What is in place:
 
-Update this block whenever the answer to "what is the next action"
-changes.
+- Paper skeleton with abstract, introduction, audit table, the
+  4-phase / 4-cell-grid sectioning, and the symbols + terms
+  appendices.
+- Audit table seeded with 10 rows (2 inherited PASS from Paper~I as
+  guardrails the investigation must not invalidate; 8 STUB rows
+  tracking the 4-cell-grid coverage path).
+- Experiment-script stubs for the three new `exp_NN`s
+  (`exp_09_dp_min_floor.py`, `exp_12_dp_min_sweep.py`,
+  `exp_18_dp_min_grid.py`); each pinned to a corresponding audit
+  row.
+- Working notes in `notes/` for the 5 impact channels, the cross-engine
+  equivalence question, the 4-cell-grid methodology, and the Paper III
+  blocking relationship.
+- `virtual-env-requirements.txt` pinned to `dcl_core @main`
+  pre-release; will bump to `dcl_core @v0.2.0` once the `prob_floor`
+  parameter lands upstream.
+
+What is in flight:
+
+- **Phase 1** (theoretical pass) is the next concrete action.  Pin
+  $\delta p_\min$'s precise meaning; verify consistency with Paper~I's
+  PASS audit rows; work out the cross-engine equivalence between
+  `dcl_core.core`'s clamp and `dcl_core.core3d`'s token granularity.
+
+Blocked / waiting on:
+
+- **`dcl-core` v0.2.0** (or equivalent) for Phase 2 numerics on the
+  `core` engine.  The investigation can begin Phase 1 (theoretical)
+  with the current `dcl_core @main` pin; Phase 2 numerics on the
+  `core` side require the new `prob_floor` parameter.  `core3d` is
+  ready as-is (token granularity is intrinsic).
+
+**Next concrete action:** start Phase 1 in
+`notes/dp_min_definition.md` -- pin the operational meaning of
+$\delta p_\min$ (probability floor on continuous amplitudes vs
+phase-quantum vs momentum-quantum vs token-granularity), then verify
+each candidate reading is consistent with the already-PASS audit
+rows.
 
 ---
 
 ## What This Project Is
 
-One paragraph framing of the framework or claim. The aim is to load
-enough context that a new agent can read the next two sentences of a
-section file and know what symbols mean.
+`dcl-delta-p-min` is an **investigation-hub** repository in the A=1
+Discrete Causal Lattice (DCL) series.  It exists to resolve, *before*
+Paper III v1.0 deposit, the question of whether a minimum probability
+quantum $\delta p_\min$ has a non-zero value that materially affects
+the framework's predictions -- specifically Paper III's quantum Roche
+limit $M_\text{min}(d) = \Delta\omega_\text{tongue} \cdot d^3 / R_1$.
+
+The hub holds:
+
+- The Phase 1 theoretical pass (paper-text sections + working notes).
+- The Phase 2 numerical experiments on a 4-cell grid: two engines
+  (`dcl_core.core` continuous-amplitude; `dcl_core.core3d`
+  integer-token) crossed with two $\delta p_\min$ regimes (effectively
+  zero vs explicitly non-zero).
+- Phase 3 observational-signature notes (parallel, non-blocking).
+- Phase 4 stance decision and downstream propagation into Paper III's
+  audit table and paper-text.
+
+Publication is a deferred decision (Phase 4 deliverable).  The
+paper-shape is load-bearing regardless of external publication --
+the series needs a canonical internal reference for the $\delta p_\min$
+question.
 
 ---
 
 ## Paper Title and Theme
 
-**Title:** <full title>
+**Title:** *Minimum Probability Quantum ($\delta p_\min$) in the A=1
+Discrete Causal Lattice: a Cross-Engine Investigation as Paper III
+Prerequisite*
 
-**Core theme / framing:** what the paper is *really* arguing. The
-title is for the reader; this is for future-you.
+**Core theme / framing:** the investigation's conclusion has four
+possible shapes, in increasing order of impact on the series:
+
+1. $\delta p_\min$ has no measurable effect on $g_\text{crit}$,
+   $T_\text{escape}(g)$, or the Bohr-radius recovery within the
+   probed range -- Paper III ships unchanged with a footnote.
+2. $\delta p_\min$ enters as a multiplicative prefactor on the
+   Arnold-tongue width and the Roche limit -- $d^3$ scaling survives;
+   Paper III is sharper.
+3. $\delta p_\min$ enters the atomic ISCO derivation structurally,
+   changing the functional form -- Paper III is rewritten around
+   $\delta p_\min$ from the start.
+4. $\delta p_\min$ has a *natural value* the framework forces (e.g.\
+   from token conservation) -- Paper III's observational predictions
+   pin to specific energies / distances rather than to a parameter
+   family.  The discrete-probability paper (planned) is the natural
+   place this value gets pinned.
+
+The investigation does not pre-commit to which outcome.  The
+4-cell-grid methodology is constructed to be readable under all four.
+
+---
+
+## Series Position
+
+**Upstream** (must not be invalidated):
+
+- Paper~I (`external/dcl`) -- source-of-record for the bipartite
+  octahedral lattice, the Arnold-tongue lock-in (`exp_09`), the
+  hydrogen ground state (`exp_12`).
+- Paper~II (`external/dcl-sm-derivation`) -- gauge derivation;
+  orthogonal but cross-cited for series identity.
+
+**Blocking** (downstream consumer waiting on this):
+
+- Paper~III (`external/dcl-paper-03-tidal-ionization`) -- v1.0
+  deposit waits on Phase 1-2 outcomes here.  The audit-row
+  propagation path is documented in
+  [`notes/paper_iii_blocking_relationship.md`](notes/paper_iii_blocking_relationship.md).
+
+**Coordination** (changes required upstream):
+
+- `dcl-core` -- this investigation motivates adding a `prob_floor`
+  parameter to `dcl_core.core`.  Additive; minor release (target
+  v0.2.0).  See [`notes/dcl_core_coordination.md`](notes/dcl_core_coordination.md).
+
+**Downstream** (may consume this hub's findings):
+
+- `dcl-mathematics` -- if $\delta p_\min$ enters the discrete-to-
+  continuum limit structurally, Sections 7 (continuum-limit operators)
+  and 8 (Boltzmann motivating example) of the foundations paper
+  reference this hub.
+- `dcl-discrete-probability` (planned) -- plausibly pins
+  $\delta p_\min$'s natural value via a token-conservation
+  constraint.
 
 ---
 
@@ -48,12 +155,44 @@ title is for the reader; this is for future-you.
 
 | Row | Status | What it claims |
 |---|---|---|
-| <claim name> | STUB | <one-line description> |
+| Hydrogen as joint two-session Arnold-tongue lock-in (Paper I) | PASS (inherited) | Guardrail.  Must not become FAIL under any non-zero $\delta p_\min$ within this investigation's probed range. |
+| Gradient detuning breaks joint resonance (Paper I) | PASS (inherited) | Guardrail (same as above). |
+| Operational meaning of $\delta p_\min$ pinned (Phase 1) | STUB | Probability floor vs phase-quantum vs token-granularity; the choice locks before Phase 2 numerics. |
+| Consistency with Paper~I PASS rows under non-zero $\delta p_\min$ (Phase 1) | STUB | At what $\delta p_\min$ does exp_12 stop recovering the Bohr radius?  Upper bound on $\delta p_\min$. |
+| Cross-engine equivalence: `core` clamp = `core3d` $1/N$ (Phase 1) | STUB | Whether the 4-cell grid is true cross-validation or two separate experiments. |
+| 4-cell grid on $g_\text{crit}$ (Phase 2) | STUB | $g_\text{crit}(\delta p_\min)$ measured across all 4 cells. |
+| 4-cell grid on $T_\text{escape}(g)$ (Phase 2) | STUB | Functional shape of $T_\text{escape}(g, \delta p_\min)$ across all 4 cells. |
+| Arnold-tongue width floor (Phase 2) | STUB | Whether $\Delta\omega_\text{tongue}$ has a $\delta p_\min$-set floor; the impact-channel #1 question. |
+| Observational signature paths for $\delta p_\min$ (Phase 3) | STUB | CMB small-angular scales; quantum precision tests; single-photon counting.  Non-blocking. |
+| Paper III stance decision (Phase 4) | STUB | The 4-outcome decision (see "Paper Title and Theme" above) is made and recorded. |
 
-Mirror of `paper/sections/audit_table.tex` -- update this table when
-the audit table changes. The claim auditor agent
+Mirror of `paper/sections/audit_table.tex`.  The claim auditor agent
 (`.claude/agents/claim-auditor.md`) treats `audit_table.tex` as the
 authority; this section is for quick orientation only.
+
+---
+
+## The 4-cell grid (Phase 2 design)
+
+|                                  | $\delta p_\min \approx 0$         | $\delta p_\min > 0$                              |
+|---|---|---|
+| **`dcl_core.core`** (continuous-amplitude) | current baseline (no clamp)       | exp_18 with new `prob_floor=\epsilon` parameter (requires dcl_core v0.2.0+) |
+| **`dcl_core.core3d`** (integer-token)      | large token budget $N$ → $1/N \to 0$ | small/moderate $N$ → intrinsic $\delta p_\min = 1/N$ |
+
+`dcl_core.core3d` is a *natural laboratory* for non-zero $\delta p_\min$
+-- the floor is intrinsic, not patched in.
+
+Three experiment scripts, each parametrised over the grid:
+
+- `src/experiments/exp_09_dp_min_floor.py` -- measures
+  $\Delta\omega_\text{tongue}(\delta p_\min)$.  Tests impact channel #1.
+- `src/experiments/exp_12_dp_min_sweep.py` -- measures
+  $E_n(\delta p_\min)$ for the hydrogen ground state.  Tests the
+  Paper I PASS-row guardrail; finds $\delta p_\min$'s upper bound from
+  inside the framework.
+- `src/experiments/exp_18_dp_min_grid.py` -- measures
+  $g_\text{crit}(\delta p_\min)$ and $T_\text{escape}(g,
+  \delta p_\min)$.  Tests Paper III's Roche limit prediction directly.
 
 ---
 
@@ -61,63 +200,113 @@ authority; this section is for quick orientation only.
 
 - **Status legend.** `PASS` / `PART` / `STUB` / `FAIL` (defined in
   the front-matter of `paper/main.tex`).
-- **File naming.** Sections: `paper/sections/<topic>.tex`. Figures:
+- **File naming.** Sections: `paper/sections/<topic>.tex`.  Figures:
   `paper/figures/<name>.{tex,pdf,png}` with `.tex` fragment + binary
-  pair. Notes: `notes/<topic>.md`. Experiments:
+  pair.  Notes: `notes/<topic>.md`.  Experiments:
   `src/experiments/exp_NN_<name>.{py,md}`.
 - **Cross-references.** Always `\label{}` + `\ref{}` / `\autoref{}`,
-  never hard-coded numbers. Section labels: `sec:<name>`. Subsection:
-  `subsec:<name>`. Equation: `eq:<name>`. Figure: `fig:<name>`. Table:
-  `tab:<name>`. Theorem: `thm:<name>`.
+  never hard-coded numbers.  Section labels: `sec:<name>`.  Subsection:
+  `subsec:<name>`.  Equation: `eq:<name>`.  Figure: `fig:<name>`.  Table:
+  `tab:<name>`.  Theorem: `thm:<name>`.
 - **Bibliography.** All cites flow through `paper/paper-bib/references.bib`.
   Style: `\bibliographystyle{unsrt}` (numeric, in citation order).
-- **LaTeX layout idioms.** `\nolinkurl{}` for paths, `\url{}` for URLs
-  inside `\href{}`. `longtable` for tables that may span pages.
+- **British / American spelling.** Mixed in the series; do not normalise.
+  This file uses British forms (-ise, -ation) consistent with series
+  conventions established in `dcl-mathematics`.
 - **Experiments.** Each row in `paper/sections/audit_table.tex` whose
   evidence cell names `exp_NN` is operationally defined by
-  `src/experiments/exp_NN_<name>.py`. The companion `.md` doc records
-  parameters, runtime, and what PASS/PART means for that row. The
-  master roll-up is `python audit_universe.py` (treats
-  `audit_table.tex` as authority, parses cached `data/*.log` for
-  PASS/FAIL -- does not re-execute experiments by default; opt-in
-  via `--run-quick` or `--run <exp_id>`); see `audit_universe.md`.
+  `src/experiments/exp_NN_<name>.py`.  The companion `.md` doc records
+  parameters, runtime, and what PASS/PART means for that row.  Master
+  roll-up: `python audit_universe.py`.
 
-## Documentation convention for code
+---
 
-Every non-trivial line of physics/framework code should say what it
-**is** in the theory, not just what it does in the program. Name the
-mathematical object, cite the paper section/equation, and use "IS" for
-exact correspondences, "approximates" for continuum limits.
+## Cross-repo coordination
+
+**`dcl-core` `prob_floor` parameter** (this investigation's principal
+upstream coordination output):
+
+- Add a `prob_floor: float | None = None` parameter to the
+  amplitude-update primitives in `dcl_core.core`.  `None` preserves
+  current behaviour (no clamp).  A positive value clamps amplitudes
+  below the threshold to the threshold.
+- Release as `dcl-core v0.2.0` (additive; minor bump).
+- Bump pin in this repo's `virtual-env-requirements.txt` after the
+  release.
+- Bump pin in Paper III's `virtual-env-requirements.txt` after this
+  investigation's Phase 4 stance decision.
+
+**Paper III audit-table propagation** (this investigation's principal
+downstream output):
+
+- After Phase 2 results land, Paper III gains 4 new audit rows (or 4
+  status entries on the existing 2 numerical-STUB rows) reflecting
+  the 4-cell-grid outcomes.
+- Paper III's paper-text gets a new section discussing cross-engine
+  comparison and $\delta p_\min$ sensitivity (Phase 4 deliverable).
+
+See [`notes/dcl_core_coordination.md`](notes/dcl_core_coordination.md)
+and [`notes/paper_iii_blocking_relationship.md`](notes/paper_iii_blocking_relationship.md)
+for the full coordination notes.
 
 ---
 
 ## Release flow
 
-See `release_notes/README.md` for the full procedure. Summary:
+If Phase 4 decides a v1.0 deposit is warranted, follow
+`release_notes/README.md`.  Summary:
 
 1. CI green on `main`.
 2. Update `CITATION.cff` (`version`, `date-released`).
-3. Draft `release_notes/vX.Y.md` and `release_notes/vX.Y-release-message.md`.
-4. **Deposit on Zenodo first** -- the DOI lands in the title-page
+3. Bump `dcl_core` pin to the v0.2.0 (or later) tag.
+4. Draft `release_notes/vX.Y.md` and `release_notes/vX.Y-release-message.md`.
+5. **Deposit on Zenodo first** -- the DOI lands in the title-page
    `\thanks{}` block and `CITATION.cff` *before* the release commit.
-5. Commit version bump (DOI included).
-6. Build final PDF, snapshot to `.stage/<DOC_TITLE>_vX.Y.pdf`
-   (durable per-version archive, gitignored).
+6. Commit version bump (DOI included).
 7. Tag `vX.Y`, push the tag.
 8. Create the GitHub Release using the release-message body.
+
+If Phase 4 decides no external publication, tag a `vX.Y-internal` cut
+instead and leave the Zenodo slot open.
 
 ---
 
 ## What NOT to Change
 
-- <load-bearing files / conventions to preserve>
+- **The 4-cell grid structure.**  Two engines × two $\delta p_\min$
+  regimes is the load-bearing methodology.  Add a third regime
+  ("intermediate $\delta p_\min$") if needed, but do not collapse
+  the grid.
+- **The guardrail PASS rows.**  Paper~I's hydrogen ground state and
+  Arnold-tongue lock-in PASS rows are inherited; this investigation
+  may *measure* their dependence on $\delta p_\min$ but may not
+  declare them STUB or FAIL.  If a non-zero $\delta p_\min$ invalidates
+  them, the framework has a problem larger than this investigation
+  -- escalate to Paper~I revision, do not silently downgrade.
+- **The motivating-examples-vs-proof-targets policy** inherited from
+  `dcl-mathematics`: Boltzmann + NS / Euler are motivating examples
+  in `dcl-mathematics`'s first paper; their full proofs are deferred.
+  This investigation does not change that policy.
 
 ---
 
-## Notes Index (important theoretical / scratchpad files)
+## Notes Index
 
-`notes/README.md` -- conventions for notes/
+- `notes/README.md` -- conventions for `notes/`.
+- `notes/dp_min_definition.md` -- Phase 1 working notes for pinning
+  the operational meaning of $\delta p_\min$.
+- `notes/dp_min_impact_channels.md` -- the 5 channels through which
+  $\delta p_\min$ enters Paper III's derivation.
+- `notes/cross_engine_equivalence.md` -- the open question of whether
+  `core`'s clamp and `core3d`'s token granularity are physically
+  equivalent.
+- `notes/four_cell_grid_methodology.md` -- design of the Phase 2
+  numerical experiment, mapping audit rows to experiment IDs.
+- `notes/paper_iii_blocking_relationship.md` -- how the investigation's
+  outputs propagate into Paper III's audit table and paper-text.
+- `notes/dcl_core_coordination.md` -- the `prob_floor` parameter
+  addition on `dcl_core.core`; release-coordination workflow.
 
-(List individual notes here as they accumulate. Notes are durable
-working documents; the paper cites them indirectly via the audit
-table's evidence column.)
+Migrated from earlier Paper III draft notes; canonical here.  The
+file `dcl-paper-03-tidal-ionization/notes/dp_min_investigation.md`
+in the Paper III repo is demoted to a pointer at this hub.

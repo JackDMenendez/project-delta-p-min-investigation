@@ -1,0 +1,151 @@
+% terms.tex
+% Appendix -- Terms and meanings.  Glossary of technical / framework
+% terminology used in this investigation.  Update whenever a term
+% enters or shifts its standing meaning.
+
+\label{sec:terms}
+
+\placeholder{Update entries whenever a term enters or shifts its
+standing meaning.  Definitions below match the working notes in
+\texttt{notes/}; when the two diverge, the notes are the working
+source and this appendix gets the synchronised phrasing at edit
+time.}
+
+\subsection*{Framework terms}
+
+\begin{description}
+\item[A=1 (Discrete Causal Lattice)]
+   The A=1 DCL is the framework established in Paper~I (\emph{Geometry
+   First}).  Physics emerges from three axioms applied to a
+   bipartite octahedral lattice: \emph{Unity} (amplitude is conserved
+   at every tick, hence A=1), \emph{Locality} (information propagates
+   only between adjacent nodes), and \emph{Phase} ($U(1)$ on a
+   per-particle internal clock).
+
+\item[Audit table]
+   A table mapping the investigation's claims to the evidence backing
+   each one.  Status in $\{\texttt{PASS}, \texttt{PART}, \texttt{STUB},
+   \texttt{FAIL}\}$.  Canonical: prose elsewhere does not contradict
+   it.  In this paper, see \S\ref{sec:introduction},
+   Table~\ref{tab:audit}.
+
+\item[\texttt{dcl-core}]
+   The framework's engine package; pip-installable Python library
+   shared across the A=1 series.  Contains two submodules:
+   \texttt{dcl\_core.core} (continuous-amplitude, Paper~I port) and
+   \texttt{dcl\_core.core3d} (integer-token, new design).  This
+   investigation motivates adding a \texttt{prob\_floor} parameter to
+   \texttt{dcl\_core.core}; planned release v0.2.0.
+
+\item[\texttt{dcl-paper-03-tidal-ionization}]
+   Paper~III of the series.  Quantum Roche limit + atomic ISCO +
+   observational predictions for 21\,cm HI and Fe~K$\alpha$ line
+   profiles.  \emph{Blocked by this investigation}: v1.0 deposit
+   waits on Phase~1-2 outcomes here.
+
+\item[\texttt{dcl-mathematics}]
+   Foundations-mathematics support repository of the series.  Sections
+   7-8 (discrete-to-continuum limit operators; Boltzmann motivating
+   example) are potential downstream consumers if $\delta p_\min$
+   enters the limit machinery structurally (Outcomes~C/D in
+   \S\ref{subsec:four_outcomes}).
+
+\item[Hilbert's Sixth Problem]
+   Problem 6 from Hilbert's 1900 list: \emph{``treat in the same
+   manner, by means of axioms, those physical sciences in which
+   already today mathematics plays an important part.''}  The
+   planned Hilbert-Sixth capstone paper consumes the foundations
+   established by Papers~I-III plus the planned
+   discrete-probability paper plus \texttt{dcl-mathematics}.
+
+\item[Investigation hub]
+   The shape of this repository: a paper-shaped writeup plus
+   companion experiments plus audit table, where the paper's
+   eventual external-publication state is deferred to a Phase~4
+   decision rather than committed from the start.  Analogous in
+   role to \texttt{dcl-mathematics}.
+
+\item[Joint-tick rule]
+   Paper~I's rule for advancing the two bipartite colour classes of
+   $\Lambda_n$ in synchrony at every tick.  Foundational for the
+   Arnold-tongue lock-in result that this investigation's
+   \texttt{exp\_09} re-runs.
+
+\item[Paper~I, Paper~II, Paper~III]
+   First three papers of the A=1 DCL series.  Paper~I
+   (\emph{Geometry First}, doi:10.5281/zenodo.20078529): the
+   substrate-priority claim and the lattice's Lorentz structure.
+   Paper~II (\emph{Geometry Forces Physics}): Standard-Model gauge
+   group from a single conservation axiom.  Paper~III: tidal
+   ionization and the quantum Roche limit.
+\end{description}
+
+\subsection*{Investigation-specific terms}
+
+\begin{description}
+\item[Continuous-amplitude engine]
+   \texttt{dcl\_core.core}: amplitudes are floating-point complex
+   numbers; probabilities are $|amplitude|^2$.  In this investigation,
+   the column of the 4-cell grid where $\delta p_\min$ is implemented
+   as a clamp (\texttt{prob\_floor} parameter).
+
+\item[Cross-engine equivalence]
+   The open-at-v0.1 question of whether \texttt{core} with clamp
+   $\epsilon$ produces the same physics as \texttt{core3d} with
+   token budget $N = 1/\epsilon$.  Equivalent: the 4-cell grid is
+   a true cross-validation.  Not equivalent: the two engines'
+   $\delta p_\min$-implementations are physically distinct
+   phenomena that the paper-text must disentangle.
+
+\item[4-cell grid]
+   The Phase~2 experimental design: two engines crossed with two
+   $\delta p_\min$ regimes ($\delta p_\min \approx 0$ vs
+   $\delta p_\min > 0$).  Four cells, each receiving the full sweep
+   of \texttt{exp\_09 / exp\_12 / exp\_18}.  See
+   \S\ref{subsec:four_cell_grid}.
+
+\item[Guardrail (audit row)]
+   An inherited PASS audit row from an upstream paper that this
+   investigation must not invalidate.  In v0.1 the guardrails are
+   the Paper~I hydrogen-ground-state row and the Paper~I
+   Arnold-tongue-lock-in row.  A FAIL on a guardrail is escalated
+   to upstream paper revision, not absorbed silently.
+
+\item[Impact channel]
+   One of five (mostly numbered) paths by which a non-zero
+   $\delta p_\min$ could enter Paper~III's derivation: (1)
+   Arnold-tongue width floor; (2) \texttt{exp\_18} implementation;
+   (3) atomic ISCO redefinition; (4) observational predictions
+   sharpening; (5) $d^3$ scaling surviving as a multiplicative
+   prefactor.  Enumerated in
+   \texttt{notes/dp\_min\_impact\_channels.md}.
+
+\item[Integer-token engine]
+   \texttt{dcl\_core.core3d}: probability is represented as an integer
+   token count divided by a fixed budget $N$.  The smallest
+   representable probability is $1/N$; $\delta p_\min$ is intrinsic.
+   Built on Bresenham residual (fractional-bit carry) for
+   conservation.  In this investigation, the column of the 4-cell
+   grid where $\delta p_\min$ is intrinsic to engine choice
+   (parameter $N$).
+
+\item[Phase~1 / Phase~2 / Phase~3 / Phase~4]
+   The four-step investigation program: theoretical pass; numerical
+   probe (4-cell grid); observational signatures (parallel, longer);
+   Paper~III stance decision.  Defined in
+   \S\ref{sec:introduction} and developed across the body of the
+   paper.
+
+\item[Probability floor (\texttt{prob\_floor})]
+   The parameter added to \texttt{dcl\_core.core} in this
+   investigation's coordination output.  Clamps per-site probability
+   to $\geq \epsilon$.  Planned release: \texttt{dcl-core v0.2.0}.
+   Identified with $\delta p_\min$ under Candidate~A of
+   \S\ref{subsec:dp_min_definition}.
+
+\item[Token budget ($N$)]
+   The parameter to \texttt{dcl\_core.core3d}'s session constructor
+   that fixes the total number of integer tokens, hence
+   $\delta p_\min = 1/N$.  Intrinsic to the integer-token engine;
+   no new parameter needed.
+\end{description}

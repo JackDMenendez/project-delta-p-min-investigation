@@ -2,7 +2,15 @@ numpy
 matplotlib
 pytest
 
+# dcl_core (the framework engine) installs automatically here.
+# Pinned to @main during dcl-core's pre-release phase.  At v1.0 of
+# this investigation (if the Phase 4 decision warrants a deposit),
+# update the pin to the dcl_core release that has the `prob_floor`
+# parameter on dcl_core.core (target: v0.2.0 or equivalent).  See
+# CLAUDE.md "Cross-repo coordination" for the bump workflow.
+dcl_core @ git+https://github.com/JackDMenendez/dcl-core@main
+
 # Pin specific versions in a separate file (e.g. requirements.lock.txt)
-# once the environment is stable.  Add other dependencies as the project
-# develops -- e.g. scipy, sympy, networkx, pandas, seaborn -- but keep
-# this file minimal so a fresh clone can install quickly.
+# once the environment is stable.  Add scipy / sympy / pandas as the
+# investigation develops -- keep this file minimal so a fresh clone
+# installs quickly.

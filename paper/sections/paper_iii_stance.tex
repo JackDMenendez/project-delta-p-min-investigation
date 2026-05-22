@@ -1,0 +1,134 @@
+% paper_iii_stance.tex
+% Section 6 -- the Phase 4 deliverable.  After Phases 1-2, decide
+% Paper III's framing and propagate the result.  Stub-shaped at v0.1.
+
+\label{sec:paper_iii_stance}
+
+\placeholder{Section body -- write during Phase~4 after the Phase~1-2
+outcomes are in.  Decide Paper~III's framing; propagate this
+investigation's findings into Paper~III's audit table and paper-text;
+coordinate the \texttt{dcl-core} v0.2.0 release and Paper~III's pin
+bump.}
+
+\subsection{Four Possible Outcomes}
+\label{subsec:four_outcomes}
+
+The Phase~1-2 work resolves into one of four possible stances on
+Paper~III.  The investigation's methodology
+(\S\ref{sec:numerical_methodology}) is constructed to be readable
+under all four.
+
+\paragraph{Outcome~A: $\delta p_\min$ has no measurable effect.}
+$g_\text{crit}(\delta p_\min)$ is flat within the probed range;
+$\Delta\omega_\text{tongue}$ has no floor; exp\_12's Bohr-radius
+recovery is insensitive to $\delta p_\min$ across the sweep.
+Paper~III ships unchanged with a footnote citing this investigation
+as evidence that the continuum-limit assumption holds.
+
+\paragraph{Outcome~B: $\delta p_\min$ enters as a multiplicative
+prefactor.}
+$\Delta\omega_\text{tongue}$ has a $\delta p_\min$-set floor;
+$M_\text{min}(d) = C \cdot \delta p_\min \cdot d^3 / R_1$ for some
+$C$ determined by the framework.  Paper~III's $d^3$ scaling
+survives; the prefactor gets refined.  Paper~III audit table gains
+4-cell-grid rows; paper-text gets a new subsection.
+
+\paragraph{Outcome~C: $\delta p_\min$ enters the atomic-ISCO
+derivation structurally.}
+The atomic-ISCO functional form changes -- not just a prefactor but
+a different power-law or a different threshold criterion.  Paper~III
+is rewritten around $\delta p_\min$ from the start; observational
+predictions (21\,cm HI inner edge, Fe~K$\alpha$ line profile) shift
+shape, not just magnitude.
+
+\paragraph{Outcome~D: $\delta p_\min$ has a natural value the
+framework forces.}
+Phase~1's theoretical pass or Phase~2's numerics identifies a
+specific $\delta p_\min$ value the framework selects (e.g.\
+$\delta p_\min = 1/4$ from a token-conservation constraint, pending
+the planned discrete-probability paper's pinning of the constraint).
+Paper~III's predictions become \emph{parameter-free} sharper bounds.
+This is the most consequential outcome and triggers downstream work
+in \texttt{dcl-mathematics} and the planned discrete-probability
+paper.
+
+\subsection{Audit-Row Propagation into Paper~III}
+\label{subsec:audit_propagation}
+
+\placeholder{Identify which Paper~III audit-table rows are touched
+by this investigation's findings.  At minimum:}
+
+\begin{itemize}
+\item ``\textit{Numerical confirmation: monotone $T_\text{escape}(g)$
+      + sharp drop near $g_\text{crit}$}'' (Paper~III v0.1 row;
+      currently \texttt{STUB}) -- gets expanded into either a single
+      \texttt{PASS} row (under Outcome~A) or four cell-specific
+      rows (under Outcomes~B/C/D).
+\item ``\textit{Quantum Roche limit $M_\text{min}(d) \cdot R_1 / d^3
+      = \Delta\omega_\text{tongue}$}'' -- the formula either stands
+      (Outcomes~A/B) or is rewritten with $\delta p_\min$ explicit
+      (Outcomes~C/D).
+\item ``\textit{Atomic ISCO $r_\text{atomic\_ISCO}(M)$}'' -- under
+      Outcome~C, the functional form changes; the derivation in
+      Paper~III's paper-text must be rewritten.
+\item New row possible: ``\textit{$\delta p_\min$-sensitivity of the
+      quantum Roche limit}'' -- explicitly records the
+      sensitivity / insensitivity finding.
+\end{itemize}
+
+\subsection{Propagation into \texttt{dcl-mathematics}}
+\label{subsec:dcl_mathematics_propagation}
+
+\placeholder{If Outcome~C or D fires -- i.e.\ if $\delta p_\min$
+enters structurally rather than as a prefactor -- the foundations
+paper in \texttt{dcl-mathematics} (Sections~7-8: discrete-to-continuum
+limit operators, Boltzmann motivating example) needs to acknowledge
+$\delta p_\min$ as a parameter of the limit machinery.  Cite-target:
+this investigation's Phase~1-2 conclusions.}
+
+\subsection{Propagation into the Discrete-Probability Paper}
+\label{subsec:discrete_probability_propagation}
+
+\placeholder{Under Outcome~D, the discrete-probability paper (planned;
+empirical companion to \texttt{dcl\_core.core3d}) is the natural
+home for pinning $\delta p_\min$'s natural value via a
+token-conservation argument.  This investigation's findings are
+upstream; the discrete-probability paper's $\delta p_\min$
+derivation is a downstream consumer.  Coordination order:
+this investigation closes its Phase~1-2 first, then the
+discrete-probability paper picks up the open ``what value?'' question
+at maturity.}
+
+\subsection{Coordination Order}
+\label{subsec:coordination_order}
+
+The release order, once Phase~1-2 outcomes are in:
+
+\begin{enumerate}
+\item This investigation: write Phases~1-2 results
+      (\S\ref{sec:results_4cell_grid});
+      audit table flipped.
+\item \texttt{dcl-core}: cut v0.2.0 (or equivalent) with the
+      \texttt{prob\_floor} parameter on \texttt{core}.  Zenodo
+      deposit.  Cross-listed to the series community.
+\item This investigation: bump \texttt{dcl\_core} pin in
+      \texttt{virtual-env-requirements.txt} from \texttt{@main} to
+      \texttt{@v0.2.0}.  If Phase~4 decides a v1.0 deposit, perform
+      the full release flow per
+      \texttt{release\_notes/README.md}.
+\item Paper~III: bump \texttt{dcl\_core} pin from its v0.1.x pin to
+      \texttt{@v0.2.0}.  Update Paper~III's audit table per
+      \S\ref{subsec:audit_propagation}.  Revise paper-text.
+      Deposit v1.0.
+\item (Conditional, Outcome~D)
+      \texttt{dcl-discrete-probability}: pick up the
+      ``what value of $\delta p_\min$?'' open question at the
+      appropriate maturity.
+\item (Conditional, Outcome~C or D) \texttt{dcl-mathematics}:
+      acknowledge $\delta p_\min$ in Section~7 of the foundations
+      paper.
+\end{enumerate}
+
+This order is fixed: \texttt{dcl-core} releases before any consumer
+bumps its pin, per
+\texttt{project-cross-repo-release-coordination}.
