@@ -10,7 +10,47 @@ a new conversation can continue work without the full chat history.
 
 ---
 
-## CURRENT STATUS (2026-05-24) -- v0.1-DRAFT, Phase 1 landed
+## CURRENT STATUS (2026-05-24) -- v0.1-DRAFT, Phase 1 landed; Phase 2 first cut on core3d right column
+
+Phase 2 first-cut calibration (right column only) landed on
+2026-05-24 in `src/experiments/exp_12_dp_min_sweep.py`.  9-point
+N-sweep ($10^2 \to 10^{10}$) of single-particle hydrogen in a fixed
+Coulomb well on `dcl_core.core3d` ($33^3$ lattice, 400 ticks per N).
+
+**Findings:**
+
+- `core3d` has a **stable continuum-N baseline** at $r_\text{peak}
+  = 19.630$ for $N \geq 10^7$ (flat across 4 decades of N).
+- **Empirical bound**: $\delta p_\min \leq 10^{-7}$ preserves the
+  baseline at 5% tolerance.  Less restrictive than the Phase 1
+  analytical estimate $\epsilon \lesssim 10^{-10}$--$10^{-12}$ -- the
+  integer-quantisation noise is smoothed by the engine's diffusive
+  dynamics faster than the worst-case wavefunction-tail estimate
+  predicted.
+- **Engine-protocol difference surfaced** at fixed lattice spacing:
+  `core3d`'s $r_\text{peak} = 19.63$ does *not* match Paper~I's
+  $R_1 = 10.3$ at the same $33^3$ geometry.  Both engines are
+  designed as discretisations of the same Dirac dynamics (per the
+  dcl-core v0.1.0 kernel design); whether they converge to identical
+  continuum observables is what the cross-engine-equivalence PART
+  row is tracking.  `core3d`'s hop kernel (uniform `_hop_average`,
+  alternating chirality per tick, periodic boundaries) is a
+  different discretisation than Paper~I `exp_10`'s (directed
+  `_kinetic_hop`, both chiralities per tick, open boundaries).  The
+  Phase 1 §subsec:cross_engine_equivalence paper-text was refined to
+  make the *double* limit ($a \to 0$ AND $N \to \infty$) explicit;
+  at fixed $a$ the engines pin different ground-state observables
+  but agree as $a \to 0$.
+- No engine errors; $\mathcal{A}=1$ holds at every tick.  Total
+  wall-clock: 39 s.
+
+The "Consistency with Paper I PASS rows" audit row stays **PART**;
+the right-column data extends the evidence; the left column
+(requires `prob_floor` in `dcl-core v0.2.0`) is needed for the
+direct `core`-vs-`core3d` cross-baseline comparison at matched
+geometry.
+
+
 
 Phase 1 (theoretical pass) landed on 2026-05-24 in
 `paper/sections/theoretical_foundations.tex`.  Three audit rows

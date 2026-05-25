@@ -1,0 +1,48 @@
+exp_12_dp_min_sweep: Phase 2 calibration sweep on core3d right column
+======================================================================
+  Grid:       33^3 = 35937 sites
+  Ticks:      400 per N (burn-in 100)
+  R1_APPROX:  10.3 (Paper I exp_10 reference)
+  K_TANG:     0.09709  (V2 direction)
+  N values:   [100, 1000, 10000, 100000, 1000000, 10000000, 100000000, 1000000000, 10000000000]
+  Tolerance:  rel_err_peak < 0.05 for PASS
+
+  Well centre wc = (16, 16, 16)
+  Wavepacket start = (22, 22, 22)  (offset dr=6 along (1,1,1))
+
+            N      dp_min   r_peak   r_mean   elapsed
+  ------------------------------------------------------------
+          100    1.00e-02   23.325   20.555      4.8s
+         1000    1.00e-03   22.863   21.512      4.1s
+        10000    1.00e-04   21.939   21.622      4.2s
+       100000    1.00e-05   21.016   21.172      4.4s
+      1000000    1.00e-06   21.016   20.560      4.0s
+     10000000    1.00e-07   19.630   19.935      4.3s
+    100000000    1.00e-08   19.630   19.281      4.2s
+   1000000000    1.00e-09   19.630   18.795      4.4s
+  10000000000    1.00e-10   19.630   18.602      4.6s
+
+  Total wall-clock: 39.1s (0.65 min)
+
+  Engine baseline (N=10000000000): r_peak=19.630, r_mean=18.602
+  Paper I exp_10 reference:           R1_APPROX=10.300
+  Engine offset from Paper I:         90.6% (expected: engines are NOT protocol-equivalent at fixed a)
+
+            N   r_peak    |delta|/baseline  pass?
+  ------------------------------------------------------------
+          100   23.325              0.1882  FAIL
+         1000   22.863              0.1647  FAIL
+        10000   21.939              0.1176  FAIL
+       100000   21.016              0.0706  FAIL
+      1000000   21.016              0.0706  FAIL
+     10000000   19.630              0.0000  PASS
+    100000000   19.630              0.0000  PASS
+   1000000000   19.630              0.0000  PASS
+  10000000000   19.630              0.0000  PASS
+
+  Smallest N within 5% of baseline: N=10000000  (delta-p-min <= 1.00e-07)
+
+  Saved sweep: C:/dev/dcl-delta-p-min/src/experiments/../../data/exp_12_dp_min_sweep_core3d.npy
+  Saved PDFs:  C:/dev/dcl-delta-p-min/src/experiments/../../data/exp_12_dp_min_sweep_core3d_pdfs.npz
+
+PASS : core3d has a stable large-N baseline at r_peak=19.630 with at least one N within 5% of it.

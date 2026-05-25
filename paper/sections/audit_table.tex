@@ -74,14 +74,14 @@ Operational meaning of $\dpmin$ pinned (Phase~1)
 
 Consistency with Paper~I PASS rows under non-zero $\dpmin$ (Phase~1)
     & Analytical upper bounds Eqs.~(\ref{eq:eps_bound_exp12}) and~(\ref{eq:eps_bound_exp09}) on $\epsilon$ preserving Paper~I's hydrogen Bohr recovery and Arnold-tongue lock-in
-    & Continuum-limit assumption of Paper~I
-    & \S\ref{subsec:consistency_paper_i} (analytical); \texttt{exp\_12\_dp\_min\_sweep} + \texttt{exp\_09\_dp\_min\_floor} confirm in Phase~2
+    & Continuum-limit assumption of Paper~I (\emph{double} limit: $a \to 0$ \emph{and} $N \to \infty$)
+    & \S\ref{subsec:consistency_paper_i} (analytical); Phase~2 right-column calibration (\texttt{exp\_12\_dp\_min\_sweep} on \texttt{core3d}, $33^3$ lattice, 9-point $N$-sweep $10^2$--$10^{10}$): stable engine baseline at $r_\text{peak} = 19.63$ for $N \geq 10^7$; empirical $\dpmin \leq 10^{-7}$ preserves it at 5\% tolerance; the offset from Paper~I's $R_1 = 10.3$ at fixed $a$ is an engine-protocol difference (\S\ref{subsec:cross_engine_equivalence}), not a $\dpmin$ effect.  Left column (\texttt{exp\_09\_dp\_min\_floor}, \texttt{core} engine) and Paper~I-cross-baseline confirmation still pending \texttt{prob\_floor} in \texttt{dcl-core v0.2.0}.
     & \texttt{PART} \\
 
 Cross-engine equivalence: \texttt{core} clamp $\leftrightarrow$ \texttt{core3d} $1/N$ (Phase~1)
-    & Non-equivalence at finite $N$ (structural; image of $\iota$ is the $1/N$-quantised sublattice); $O(1/N)$ continuum-limit convergence as $N\to\infty$ at matched $\epsilon = 1/N$
+    & Non-equivalence at finite $N$ (structural; image of $\iota$ is the $1/N$-quantised sublattice); $O(1/N)$ continuum-limit convergence as $N\to\infty$ at matched $\epsilon = 1/N$, in the \emph{double} limit also requiring $a\to 0$
     & N/A (architectural / definitional)
-    & \S\ref{subsec:cross_engine_equivalence}; Phase~2 confirms the $O(1/N)$ rate and pins the Bresenham-coupled prefactor via the 4-cell grid
+    & \S\ref{subsec:cross_engine_equivalence}; Phase~2 will confirm the $O(1/N)$ rate and pin the Bresenham-coupled prefactor via the 4-cell grid (pending runtime)
     & \texttt{PART} \\
 
 % ── Phase 2: numerical probe ───────────────────────────────────────

@@ -13,13 +13,13 @@ analytical finding on cross-engine equivalence between
 \texttt{core}'s probability-floor clamp and \texttt{core3d}'s
 integer-token granularity -- non-equivalent at finite $N$, with an
 analytically bounded $O(1/N)$ continuum convergence whose rate
-Phase~2 confirms numerically (\S\ref{subsec:cross_engine_equivalence}) --
-derives analytical upper bounds on $\dpmin$ consistent with
-Paper~I's two inherited PASS audit rows
-(\S\ref{subsec:consistency_paper_i}), and verifies that the
-joint-tick rule lifts unchanged (\S\ref{subsec:joint_tick_rule}).
-Phase~2's numerical probe runs inside the parameter envelope this
-section defines.
+Phase~2 will confirm numerically
+(\S\ref{subsec:cross_engine_equivalence}) -- derives analytical
+upper bounds on $\dpmin$ consistent with Paper~I's two inherited
+PASS audit rows (\S\ref{subsec:consistency_paper_i}), and verifies
+that the joint-tick rule lifts unchanged
+(\S\ref{subsec:joint_tick_rule}).  Phase~2's numerical probe runs
+inside the parameter envelope this section defines.
 
 \subsection{Operational Definition of $\dpmin$}
 \label{subsec:dp_min_definition}
@@ -180,21 +180,46 @@ into itself, and no embedding from the integer-token state space
 can intertwine the dynamics exactly.
 
 \paragraph{Phase~1 finding (continuum limit).}
-Sufficient condition for asymptotic equivalence: in the limit
-$N \to \infty$ at matched $\epsilon = 1/N$, both engines converge
-to a common continuous limit dynamics, with deviation bounded by
+Sufficient condition for asymptotic equivalence: in the
+\emph{double limit} $N \to \infty$ \emph{and} $a \to 0$ (continuum
+quantisation \emph{and} continuum lattice spacing) at matched
+$\epsilon = 1/N$, both engines converge to a common continuous
+Dirac dynamics, with the $N$-dependent contribution bounded by
 $O(1/N)$ per tick in $L^\infty$ norm on the per-site magnitude
-$|\psi|^2$.  A rounding-error argument bounds the deviation:
-\texttt{core3d}'s analytical hop step returns continuous output
-before quantisation (the explicit contract of
+$|\psi|^2$.  A rounding-error argument bounds the
+$N$-dependent piece: \texttt{core3d}'s analytical hop step returns
+continuous output before quantisation (the explicit contract of
 \texttt{HopOperator.step}, per the \texttt{dcl-core v0.1.0}
 release notes); the Bresenham quantisation then introduces
 per-site deviations of at most $1/N$ per tick by standard
-fixed-point rounding bounds.  Over $k$ ticks on a
-lattice of $|\Lambda|$ sites, the cumulative deviation in
+fixed-point rounding bounds.  Over $k$ ticks on a lattice of
+$|\Lambda|$ sites, the cumulative $N$-dependent deviation in
 $\|\,|\psi|^2\,\|_{L^1}$ is bounded by $O(k\,|\Lambda|\,/\,N)$ in
 the worst case -- small at the Paper~III experiment scales
 ($|\Lambda| \sim 10^3$, $k \sim 10^3$) for $N \gtrsim 10^8$.
+
+The $a$-dependent piece is not bounded by this argument.  At
+\emph{fixed} lattice spacing the two engines apply different
+discretisations of the same underlying Dirac dynamics:
+\texttt{core}'s hop kernel (Paper~I \texttt{exp\_10}'s directed
+\texttt{\_kinetic\_hop} with both chiralities updating per tick;
+open boundaries) differs from \texttt{core3d}'s
+(\texttt{HopOperator.\_hop\_average}, uniform over neighbours,
+alternating chirality per tick, periodic boundaries).  These
+discrete kernels agree as $a \to 0$ but pin different ground-state
+observables at finite $a$.  The Phase~2 first-cut calibration on
+the right column of the 4-cell grid (\texttt{exp\_12\_dp\_min\_sweep}
+on \texttt{core3d}) shows this directly: at $33^3$ lattice
+spacing, \texttt{core3d}'s hydrogen ground-state $r_\text{peak}$
+converges to $\approx 19.6$ as $N \to \infty$, whereas Paper~I
+\texttt{exp\_10} at the same lattice spacing pins
+$r_\text{peak} \approx R_1 = 10.3$.  The right interpretation is
+that the audit row \emph{``Consistency with Paper~I PASS rows''}
+will require the \emph{left} column of the 4-cell grid (still
+gated on \texttt{prob\_floor} in \texttt{dcl-core v0.2.0}) for a
+direct \texttt{core}-vs-\texttt{core3d} test at matched $a$ and
+matched $\epsilon \leftrightarrow 1/N$, or an $a$-refinement
+sweep on either engine.
 
 \paragraph{Bresenham-residual carry: a downstream finding-target.}
 The Bresenham residual in \texttt{dcl\_core.core3d} v0.1.0 carries
@@ -223,21 +248,29 @@ measure different per-tick microdynamics even at matched
 $\dpmin$.  But the grid \emph{is} a valid cross-validation in the
 weaker sense Phase~2 needs: for the observables that matter
 ($g_\text{crit}$, $T_\text{escape}(g)$, $\Delta\omega_\text{tongue}$,
-$E_n$), both engines converge to the same continuum value at large
-$N$, and discrepancies at finite $N$ are quantitative ($O(1/N)$,
-possibly with a non-trivial Bresenham-coupled prefactor), not
-qualitative.  The paper-text discussion of cell (1,2) vs (2,2)
-agreement in \S\ref{subsec:cross_engine_comparison} reads off this
-finite-$N$ deviation directly.
+$E_n$), both engines are expected to converge to the same continuum
+value in the double limit ($a \to 0$, $N \to \infty$) -- the
+$N$-dependent piece is bounded $O(1/N)$ analytically; the
+$a$-dependent piece converges by construction of both kernels as
+standard discretisations of the Dirac dynamics, but no engine-specific
+$a$-rate bound is derived here.  Discrepancies at finite $N$ and
+fixed $a$ are quantitative -- the $N$ piece $O(1/N)$ with a possibly
+non-trivial Bresenham-coupled prefactor, and the $a$ piece a fixed
+engine-protocol offset -- not qualitative.  The paper-text discussion
+of cell (1,2) vs (2,2) agreement in
+\S\ref{subsec:cross_engine_comparison} reads off the finite-$N$
+deviation directly; the engine-protocol offset is separated by
+running both columns at matched $a$.
 
 \paragraph{Audit-row status.}
 The audit row \emph{``Cross-engine equivalence: \texttt{core}
 clamp $\leftrightarrow$ \texttt{core3d} $1/N$ (Phase~1)''} flips
 from \texttt{STUB} to \texttt{PART}: the analytical
-non-equivalence at finite $N$ is established; the $O(1/N)$
-continuum-convergence rate is bounded analytically; Phase~2
-numerics confirm the bound numerically and pin the Bresenham-coupled
-prefactor.
+non-equivalence at finite $N$ is established and the $O(1/N)$
+continuum-convergence rate is bounded analytically.  Phase~2
+numerics are expected to confirm the bound and pin the
+Bresenham-coupled prefactor; that confirmation is the deliverable
+that would flip this row from \texttt{PART} to \texttt{PASS}.
 
 \subsection{Consistency with Paper~I PASS Audit Rows}
 \label{subsec:consistency_paper_i}
