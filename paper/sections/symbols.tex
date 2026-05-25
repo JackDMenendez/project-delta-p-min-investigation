@@ -38,14 +38,14 @@ each symbol is first defined.}
 
 % ── The probability quantum ────────────────────────────────────────
 \multicolumn{3}{@{}l}{\textit{The probability quantum}} \\
-$\delta p_\min$
+$\dpmin$
     & The minimum probability quantum in the A=1 framework.  Operational meaning pinned in Phase~1; candidate readings A--D listed in \S\ref{subsec:dp_min_definition}.
     & \S\ref{sec:theoretical_foundations} \\
 $\epsilon$
-    & In \texttt{dcl\_core.core}: the value of \texttt{prob\_floor}.  When $|amplitude|^2 < \epsilon$ the amplitude is clamped so $|amplitude|^2 = \epsilon$.  Identified with $\delta p_\min$ under Candidate~A.
+    & In \texttt{dcl\_core.core}: the value of \texttt{prob\_floor}.  When $|amplitude|^2 < \epsilon$ the amplitude is clamped so $|amplitude|^2 = \epsilon$.  Identified with $\dpmin$ under Candidate~A.
     & \S\ref{subsec:engine_core} \\
 $N$
-    & In \texttt{dcl\_core.core3d}: the integer token budget.  Smallest representable probability is $1/N$.  Identified with $1/\delta p_\min$ under Candidate~B.
+    & In \texttt{dcl\_core.core3d}: the integer token budget.  Smallest representable probability is $1/N$.  Identified with $1/\dpmin$ under Candidate~B.
     & \S\ref{subsec:engine_core3d} \\
 
 % ── Lattice and engine ─────────────────────────────────────────────
@@ -60,16 +60,16 @@ $\Lambda_n$
     & Shorthand for \texttt{dcl\_core.core3d}: the integer-token engine (new design).
     & \S\ref{subsec:engine_core3d} \\
 $T_\epsilon^{\text{core}}$, $T_N^{\text{core3d}}$
-    & Time-evolution operators on the two engines, parameterised by their $\delta p_\min$ knobs.
+    & Time-evolution operators on the two engines, parameterised by their $\dpmin$ knobs.
     & \S\ref{subsec:cross_engine_equivalence} \\
 
 % ── Arnold-tongue / hydrogen / Roche limit (Paper I + Paper III) ───
 \multicolumn{3}{@{}l}{\textit{Arnold-tongue, hydrogen, Roche limit (Papers~I + III)}} \\
 $\Delta\omega_\text{tongue}$
-    & Arnold-tongue width measured in Paper~I (\texttt{exp\_09}).  Conjectured (impact channel~\#1) to have a $\delta p_\min$-set floor.
+    & Arnold-tongue width measured in Paper~I (\texttt{exp\_09}).  Conjectured (impact channel~\#1) to have a $\dpmin$-set floor.
     & \S\ref{subsec:consistency_paper_i} \\
 $r_\text{Bohr}$, $E_n$
-    & Bohr radius and hydrogen ground-state energy measured in Paper~I (\texttt{exp\_12}).  At what $\delta p_\min$ does recovery break?  See \S\ref{subsec:results_exp12}.
+    & Bohr radius and hydrogen ground-state energy measured in Paper~I (\texttt{exp\_12}).  At what $\dpmin$ does recovery break?  See \S\ref{subsec:results_exp12}.
     & \S\ref{subsec:consistency_paper_i} \\
 $g$, $g_\text{crit}$
     & Tidal-gradient strength and its critical value at which the hydrogen joint resonance breaks.  Paper~III's central numerical quantity.
@@ -93,7 +93,7 @@ $\iota$
     & Embedding of \texttt{core3d} states into \texttt{core} states used in the cross-engine equivalence definition.
     & \S\ref{subsec:cross_engine_equivalence} \\
 $C$
-    & Generic dimensionless / framework-fixed prefactor; appears in $M_\text{min}(d) = C \cdot \delta p_\min \cdot d^3 / R_1$ under Outcome~B.
+    & Generic dimensionless / framework-fixed prefactor; appears in $M_\text{min}(d) = C \cdot \dpmin \cdot d^3 / R_1$ under Outcome~B.
     & \S\ref{subsec:four_outcomes} \\
 
 \hline

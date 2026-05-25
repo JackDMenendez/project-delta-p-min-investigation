@@ -1,6 +1,9 @@
 # Operational Definition of δp_min
 
-**Status:** DRAFT (Phase 1 in flight)
+**Status:** STABLE (Phase 1 commitment landed 2026-05-24 in
+`paper/sections/theoretical_foundations.tex` §subsec:dp_min_definition;
+audit row "Operational meaning of δp_min pinned (Phase 1)" flipped
+STUB → PASS).
 **Purpose:** Pin $\delta p_\min$'s precise operational meaning so
 Phase 2 numerics has a fixed target.  Without this lock, the 4-cell
 grid measures different things in different cells.

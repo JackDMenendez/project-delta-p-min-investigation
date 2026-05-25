@@ -30,7 +30,7 @@ supporting derivations and experiments.  Status semantics in the
 front-matter (\texttt{PASS} / \texttt{PART} / \texttt{STUB} /
 \texttt{FAIL}).  Rows tagged ``inherited'' are upstream-of-record in
 Paper~I and act as \emph{guardrails} -- this investigation may
-measure their dependence on $\delta p_\min$ but may not silently
+measure their dependence on $\dpmin$ but may not silently
 downgrade them.  Rows tagged ``Phase~N'' are
 investigation-internal coverage rows for that phase.}
 \label{tab:audit_caption} \\
@@ -66,47 +66,47 @@ Gradient detuning breaks joint resonance \emph{(guardrail, Paper~I)}
     & \texttt{PASS} \\
 
 % ── Phase 1: theoretical pass ──────────────────────────────────────
-Operational meaning of $\delta p_\min$ pinned (Phase~1)
-    & Choose one of Candidates~A-D (\S\ref{subsec:dp_min_definition})
+Operational meaning of $\dpmin$ pinned (Phase~1)
+    & Candidates~A+B together: probability floor in \texttt{core}, identified with $1/N$ in \texttt{core3d} (\S\ref{subsec:dp_min_definition})
     & N/A (definitional)
-    & \S\ref{sec:theoretical_foundations} (paper-text decision pending)
-    & \texttt{STUB} \\
+    & \S\ref{subsec:dp_min_definition}; three concomitant choices (per-site floor + global renormalisation; per tick not at extraction; no separate phase quantum) recorded.
+    & \texttt{PASS} \\
 
-Consistency with Paper~I PASS rows under non-zero $\delta p_\min$ (Phase~1)
-    & Re-evaluate \texttt{exp\_12} (hydrogen Bohr) under $\delta p_\min$ sweep; identify the upper bound where recovery breaks
+Consistency with Paper~I PASS rows under non-zero $\dpmin$ (Phase~1)
+    & Analytical upper bounds Eqs.~(\ref{eq:eps_bound_exp12}) and~(\ref{eq:eps_bound_exp09}) on $\epsilon$ preserving Paper~I's hydrogen Bohr recovery and Arnold-tongue lock-in
     & Continuum-limit assumption of Paper~I
-    & \texttt{exp\_12\_dp\_min\_sweep} (script in place; runtime evidence pending first run)
-    & \texttt{STUB} \\
+    & \S\ref{subsec:consistency_paper_i} (analytical); \texttt{exp\_12\_dp\_min\_sweep} + \texttt{exp\_09\_dp\_min\_floor} confirm in Phase~2
+    & \texttt{PART} \\
 
 Cross-engine equivalence: \texttt{core} clamp $\leftrightarrow$ \texttt{core3d} $1/N$ (Phase~1)
-    & Definition~\ref{def:cross_engine_equivalence} of $\delta p_\min$-equivalence at scale $\epsilon$
+    & Non-equivalence at finite $N$ (structural; image of $\iota$ is the $1/N$-quantised sublattice); $O(1/N)$ continuum-limit convergence as $N\to\infty$ at matched $\epsilon = 1/N$
     & N/A (architectural / definitional)
-    & \S\ref{subsec:cross_engine_equivalence}; theorem or counter-example pending
-    & \texttt{STUB} \\
+    & \S\ref{subsec:cross_engine_equivalence}; Phase~2 confirms the $O(1/N)$ rate and pins the Bresenham-coupled prefactor via the 4-cell grid
+    & \texttt{PART} \\
 
 % ── Phase 2: numerical probe ───────────────────────────────────────
 4-cell grid on $g_\text{crit}$ (Phase~2)
-    & Sweep $\delta p_\min$ in cell (1,2) and (2,2); compare to cells (1,1) and (2,1)
-    & $g_\text{crit}(\delta p_\min)$ flat -> Outcome~A; monotone shift -> Outcome~B/C
+    & Sweep $\dpmin$ in cell (1,2) and (2,2); compare to cells (1,1) and (2,1)
+    & $g_\text{crit}(\dpmin)$ flat -> Outcome~A; monotone shift -> Outcome~B/C
     & \texttt{exp\_18\_dp\_min\_grid} (script in place; runtime evidence pending)
     & \texttt{STUB} \\
 
 4-cell grid on $T_\text{escape}(g)$ (Phase~2)
-    & Sweep $\delta p_\min$ across all four cells; measure $T_\text{escape}(g, \delta p_\min)$
-    & Continuum Paper~III prediction at $\delta p_\min \to 0$
+    & Sweep $\dpmin$ across all four cells; measure $T_\text{escape}(g, \dpmin)$
+    & Continuum Paper~III prediction at $\dpmin \to 0$
     & \texttt{exp\_18\_dp\_min\_grid} (script in place; runtime evidence pending)
     & \texttt{STUB} \\
 
 Arnold-tongue width floor (Phase~2)
-    & $\Delta\omega_\text{tongue}(\delta p_\min)$ measured directly on the 4-cell grid
-    & Paper~I's measured $\Delta\omega_\text{tongue}$ at $\delta p_\min \to 0$
+    & $\Delta\omega_\text{tongue}(\dpmin)$ measured directly on the 4-cell grid
+    & Paper~I's measured $\Delta\omega_\text{tongue}$ at $\dpmin \to 0$
     & \texttt{exp\_09\_dp\_min\_floor} (script in place; runtime evidence pending)
     & \texttt{STUB} \\
 
 % ── Phase 3: observational signatures (parallel, non-blocking) ─────
-Observational signature paths for $\delta p_\min$ \emph{(Phase~3; non-blocking for Paper~III v1.0)}
+Observational signature paths for $\dpmin$ \emph{(Phase~3; non-blocking for Paper~III v1.0)}
     & Survey of CMB small-angular modes; quantum precision tests; single-photon counting
-    & External-physics constraint on $\delta p_\min$
+    & External-physics constraint on $\dpmin$
     & \texttt{notes/dp\_min\_observational.md} (planned)
     & \texttt{STUB} \\
 

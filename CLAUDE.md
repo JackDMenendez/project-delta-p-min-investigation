@@ -10,53 +10,73 @@ a new conversation can continue work without the full chat history.
 
 ---
 
-## CURRENT STATUS (2026-05-21) -- v0.1-DRAFT
+## CURRENT STATUS (2026-05-24) -- v0.1-DRAFT, Phase 1 landed
 
-Repository freshly provisioned on 2026-05-21 from
-`dcl-paper-experiment-template`.  Investigation-hub shape (paper +
-companion experiments + audit table from day one); publication
-decision deferred to Phase 4 stance decision.
+Phase 1 (theoretical pass) landed on 2026-05-24 in
+`paper/sections/theoretical_foundations.tex`.  Three audit rows
+flipped:
 
-What is in place:
+- "Operational meaning of $\delta p_\min$ pinned (Phase 1)":
+  STUB → **PASS**.  Candidates A+B committed together (probability
+  floor in `core`; identified with $1/N$ in `core3d`); three
+  concomitant choices recorded (per-site floor + global
+  renormalisation; per tick not at extraction; no separate phase
+  quantum).
+- "Cross-engine equivalence: `core` clamp ↔ `core3d` $1/N$
+  (Phase 1)": STUB → **PART**.  Structural finding: non-equivalence
+  at finite $N$ (the embedding's image is the $1/N$-quantised
+  sublattice; `core`'s dynamics does not preserve that sublattice).
+  Sufficient condition for asymptotic equivalence: $N \to \infty$
+  with deviation $O(1/N)$ per tick.  Numerical confirmation of the
+  $O(1/N)$ rate and the Bresenham-coupled prefactor pending in
+  Phase 2.
+- "Consistency with Paper I PASS rows under non-zero $\delta p_\min$
+  (Phase 1)": STUB → **PART**.  Analytical upper bounds derived for
+  both Paper I guardrails: hydrogen Bohr recovery requires
+  $\epsilon \lesssim 10^{-10}$ to $10^{-12}$ (order-of-magnitude from
+  the wavefunction's box-edge amplitude); Arnold-tongue lock-in
+  requires $\epsilon \lesssim \Delta\omega_\text{tongue}^2$.
+  Numerical confirmation in Phase 2 flips PART → PASS.
+
+Phase 1 also surfaced a new finding-target for the investigation:
+the **Bresenham residual real-vs-complex carry**.  The v0.1.0 of
+`dcl_core.core3d` carries a *real* fractional bit; `dcl-core`'s
+v0.1.0 release notes park the hypothesis that it should be *complex*
+and name this investigation's min-$\Delta p$ experiments as the
+discriminator.  Phase 2 protocols flag observables that distinguish
+coherent (complex) from decoherent (real) quantisation noise.
+
+What is in place (unchanged from v0.1):
 
 - Paper skeleton with abstract, introduction, audit table, the
   4-phase / 4-cell-grid sectioning, and the symbols + terms
   appendices.
-- Audit table seeded with 10 rows (2 inherited PASS from Paper~I as
-  guardrails the investigation must not invalidate; 8 STUB rows
-  tracking the 4-cell-grid coverage path).
-- Experiment-script stubs for the three new `exp_NN`s
+- Audit table -- 2 inherited PASS rows from Paper I; 3 Phase 1 rows
+  now PASS/PART/PART (per above); 5 remaining STUB rows for
+  Phases 2-4.
+- Experiment-script stubs for the three `exp_NN`s
   (`exp_09_dp_min_floor.py`, `exp_12_dp_min_sweep.py`,
   `exp_18_dp_min_grid.py`); each pinned to a corresponding audit
   row.
-- Working notes in `notes/` for the 5 impact channels, the cross-engine
-  equivalence question, the 4-cell-grid methodology, and the Paper III
-  blocking relationship.
-- `virtual-env-requirements.txt` pinned to `dcl_core @main`
-  pre-release; will bump to `dcl_core @v0.2.0` once the `prob_floor`
-  parameter lands upstream.
-
-What is in flight:
-
-- **Phase 1** (theoretical pass) is the next concrete action.  Pin
-  $\delta p_\min$'s precise meaning; verify consistency with Paper~I's
-  PASS audit rows; work out the cross-engine equivalence between
-  `dcl_core.core`'s clamp and `dcl_core.core3d`'s token granularity.
+- Working notes in `notes/`; `dp_min_definition.md` and
+  `cross_engine_equivalence.md` flipped DRAFT → STABLE on the
+  Phase 1 landing.
+- `virtual-env-requirements.txt` pins `dcl_core @v0.1.0`; will bump
+  to `dcl_core @v0.2.0` once the `prob_floor` parameter lands
+  upstream.
 
 Blocked / waiting on:
 
 - **`dcl-core` v0.2.0** (or equivalent) for Phase 2 numerics on the
-  `core` engine.  The investigation can begin Phase 1 (theoretical)
-  with the current `dcl_core @main` pin; Phase 2 numerics on the
-  `core` side require the new `prob_floor` parameter.  `core3d` is
-  ready as-is (token granularity is intrinsic).
+  `core` engine (left column of the 4-cell grid).  `core3d` right
+  column is unblocked at the v0.1.0 pin and can run Phase 2 in
+  parallel with the upstream coordination.
 
-**Next concrete action:** start Phase 1 in
-`notes/dp_min_definition.md` -- pin the operational meaning of
-$\delta p_\min$ (probability floor on continuous amplitudes vs
-phase-quantum vs momentum-quantum vs token-granularity), then verify
-each candidate reading is consistent with the already-PASS audit
-rows.
+**Next concrete action:** start Phase 2.  The `core3d` right column
+of the 4-cell grid can begin immediately (token-budget sweep on
+`exp_18_dp_min_grid.py`); the `core` left column waits on
+`dcl-core v0.2.0`.  Phase 2 also flags Bresenham real-vs-complex
+observables for the `core3d` column.
 
 ---
 

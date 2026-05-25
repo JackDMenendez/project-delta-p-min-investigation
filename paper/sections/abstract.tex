@@ -16,13 +16,13 @@ dependence on any probability-quantum scale.
 
 \noindent
 This investigation asks whether the framework admits a non-zero
-minimum probability quantum $\delta p_\min$, and if so whether
-$\delta p_\min$ materially affects Paper~III's central result.  Five
+minimum probability quantum $\dpmin$, and if so whether
+$\dpmin$ materially affects Paper~III's central result.  Five
 impact channels are identified
-(notes/dp_min_impact_channels.md, summarised in
+(\texttt{notes/dp\_min\_impact\_channels.md}, summarised in
 \S\ref{subsec:problem}); the most direct is that
-$\Delta\omega_\text{tongue}$ itself may have a $\delta p_\min$-set
-floor, in which case $\delta p_\min$ enters the Roche limit formula
+$\Delta\omega_\text{tongue}$ itself may have a $\dpmin$-set
+floor, in which case $\dpmin$ enters the Roche limit formula
 as a multiplicative prefactor.
 
 \medskip
@@ -30,24 +30,24 @@ as a multiplicative prefactor.
 \noindent
 We run a 4-cell numerical grid: two \texttt{dcl\_core} engines
 (\texttt{core} continuous-amplitude, \texttt{core3d} integer-token)
-crossed with two $\delta p_\min$ regimes (effectively zero vs
+crossed with two $\dpmin$ regimes (effectively zero vs
 explicitly non-zero).  Three experiments cover the audit-table rows:
 \texttt{exp\_09\_dp\_min\_floor} measures $\Delta\omega_\text{tongue}
-(\delta p_\min)$, \texttt{exp\_12\_dp\_min\_sweep} measures the
-hydrogen-Bohr-radius recovery as a function of $\delta p_\min$
+(\dpmin)$, \texttt{exp\_12\_dp\_min\_sweep} measures the
+hydrogen-Bohr-radius recovery as a function of $\dpmin$
 (providing an upper bound from inside the framework), and
-\texttt{exp\_18\_dp\_min\_grid} measures $g_\text{crit}(\delta p_\min)$
-and $T_\text{escape}(g, \delta p_\min)$ directly.
+\texttt{exp\_18\_dp\_min\_grid} measures $g_\text{crit}(\dpmin)$
+and $T_\text{escape}(g, \dpmin)$ directly.
 
 \medskip
 
 \noindent
 The investigation's Phase~4 deliverable resolves Paper~III into one
 of four possible stances (\S\ref{subsec:four_outcomes}): (A)
-$\delta p_\min$ has no measurable effect, Paper~III ships with a
-footnote; (B) $\delta p_\min$ enters as a multiplicative prefactor,
-Paper~III is sharper; (C) $\delta p_\min$ enters structurally,
-Paper~III's atomic-ISCO derivation is rewritten; (D) $\delta p_\min$
+$\dpmin$ has no measurable effect, Paper~III ships with a
+footnote; (B) $\dpmin$ enters as a multiplicative prefactor,
+Paper~III is sharper; (C) $\dpmin$ enters structurally,
+Paper~III's atomic-ISCO derivation is rewritten; (D) $\dpmin$
 has a natural value the framework forces, Paper~III's predictions
 sharpen to parameter-free numerical bounds.  The 4-cell-grid
 methodology is constructed to read under all four; the v0.1 audit

@@ -26,37 +26,37 @@ refer to placeholder BibTeX entries in
 written.}  The derivation treats probabilities as continuous floats
 and $\Delta\omega_\text{tongue}$ as a measured quantity from Paper~I's
 \texttt{exp\_09}.  Neither assumption explicitly accounts for a
-non-zero minimum probability quantum $\delta p_\min$.
+non-zero minimum probability quantum $\dpmin$.
 
-If the A=1 framework admits a non-zero $\delta p_\min$ -- either as a
+If the A=1 framework admits a non-zero $\dpmin$ -- either as a
 clamp on continuous amplitudes, as a finite token granularity in the
 integer-token engine, or as a phase-quantum / momentum-quantum
-remnant -- then $\delta p_\min$ may enter Paper~III's derivation
+remnant -- then $\dpmin$ may enter Paper~III's derivation
 through five channels:
 
 \begin{enumerate}
 \item \emph{Arnold-tongue width floor.}  $\Delta\omega_\text{tongue}$
-   may be bounded below by a quantity proportional to $\delta p_\min$,
-   in which case $\delta p_\min$ enters Eq.~\eqref{eq:roche_limit} as
+   may be bounded below by a quantity proportional to $\dpmin$,
+   in which case $\dpmin$ enters Eq.~\eqref{eq:roche_limit} as
    a multiplicative factor.
 \item \emph{Experiment-script behaviour.}  \texttt{exp\_18}'s
    floating-point amplitudes can drive probabilities below the
    intended representational floor; clamping shifts $g_\text{crit}$.
 \item \emph{Atomic-ISCO redefinition.}  The current ISCO derivation
    uses a stability criterion that may need rewriting under a
-   ``per-direction probability drops below $\delta p_\min$''
+   ``per-direction probability drops below $\dpmin$''
    alternative.
 \item \emph{Observational predictions sharpen.}  21\,cm HI and Fe
    K$\alpha$ inner-edge predictions depend on the Roche limit's
-   numerical value; a fixed-by-framework $\delta p_\min$ pins them to
+   numerical value; a fixed-by-framework $\dpmin$ pins them to
    specific energies / distances.
 \item \emph{$d^3$ scaling probably survives as a prefactor (optimistic
-   case).}  Even if $\delta p_\min > 0$, the structural $d^3$ scaling
+   case).}  Even if $\dpmin > 0$, the structural $d^3$ scaling
    is unlikely to change shape.
 \end{enumerate}
 
-Publishing Paper~III v1.0 with $\delta p_\min$ implicit risks a
-$\delta p_\min$-aware correction afterwards.  This investigation
+Publishing Paper~III v1.0 with $\dpmin$ implicit risks a
+$\dpmin$-aware correction afterwards.  This investigation
 resolves the question in advance.
 
 \subsection{Contribution}
@@ -64,13 +64,13 @@ resolves the question in advance.
 
 This investigation runs a 4-cell numerical grid -- two
 \texttt{dcl\_core} engines (\texttt{core} continuous-amplitude,
-\texttt{core3d} integer-token) crossed with two $\delta p_\min$
+\texttt{core3d} integer-token) crossed with two $\dpmin$
 regimes -- and measures the dependence of (i) the Arnold-tongue
 width, (ii) the hydrogen Bohr-radius recovery, and (iii) the
 tidal-ionization $g_\text{crit}$ and $T_\text{escape}(g)$ curves on
-$\delta p_\min$.  The Phase~4 deliverable
+$\dpmin$.  The Phase~4 deliverable
 (\S\ref{sec:paper_iii_stance}) commits Paper~III to one of four
-possible stances on $\delta p_\min$ (Outcomes~A-D in
+possible stances on $\dpmin$ (Outcomes~A-D in
 \S\ref{subsec:four_outcomes}).
 
 The investigation also surfaces coordination outputs for the wider
@@ -86,13 +86,13 @@ the planned discrete-probability paper.
 In scope:
 
 \begin{itemize}
-\item Pinning the operational meaning of $\delta p_\min$ (Phase~1).
+\item Pinning the operational meaning of $\dpmin$ (Phase~1).
 \item Verifying that already-PASS audit rows in Paper~I -- the
       hydrogen ground state (\texttt{exp\_12}) and the Arnold-tongue
       lock-in (\texttt{exp\_09}) -- remain valid under non-zero
-      $\delta p_\min$ within the probed range.
+      $\dpmin$ within the probed range.
 \item Running the 4-cell grid and reporting its findings (Phase~2).
-\item Identifying external observational signatures of $\delta p_\min$
+\item Identifying external observational signatures of $\dpmin$
       (Phase~3, non-blocking).
 \item Deciding Paper~III's stance and propagating the decision
       (Phase~4).
@@ -101,7 +101,7 @@ In scope:
 Out of scope:
 
 \begin{itemize}
-\item \emph{Pinning $\delta p_\min$'s natural value.}  Under
+\item \emph{Pinning $\dpmin$'s natural value.}  Under
    Outcome~D, the discrete-probability paper (planned; empirical
    companion to \texttt{dcl\_core.core3d}) is the natural place this
    value gets pinned -- by a token-conservation constraint.  This

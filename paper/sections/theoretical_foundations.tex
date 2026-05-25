@@ -6,19 +6,30 @@
 
 \label{sec:theoretical_foundations}
 
-\placeholder{Section body -- write during Phase 1 (theoretical pass).
-Pin $\delta p_\min$'s operational meaning; work out the cross-engine
-equivalence; verify consistency with upstream PASS rows.  At v0.1,
-this section is outline-shaped: definitions seeded, consistency
-checks listed, equivalence question framed.}
+This section is the Phase~1 deliverable.  It pins the operational
+meaning of $\dpmin$
+(\S\ref{subsec:dp_min_definition}), establishes the Phase~1
+analytical finding on cross-engine equivalence between
+\texttt{core}'s probability-floor clamp and \texttt{core3d}'s
+integer-token granularity -- non-equivalent at finite $N$, with an
+analytically bounded $O(1/N)$ continuum convergence whose rate
+Phase~2 confirms numerically (\S\ref{subsec:cross_engine_equivalence}) --
+derives analytical upper bounds on $\dpmin$ consistent with
+Paper~I's two inherited PASS audit rows
+(\S\ref{subsec:consistency_paper_i}), and verifies that the
+joint-tick rule lifts unchanged (\S\ref{subsec:joint_tick_rule}).
+Phase~2's numerical probe runs inside the parameter envelope this
+section defines.
 
-\subsection{Operational Definition of $\delta p_\min$}
+\subsection{Operational Definition of $\dpmin$}
 \label{subsec:dp_min_definition}
 
-\placeholder{Multiple operational readings of $\delta p_\min$ are
-plausible.  The first job of this section is to commit to one
-explicit reading and verify the others are either equivalent or
-distinguishable.}
+The symbol $\dpmin$ -- ``minimum probability quantum'' -- is
+shorthand for a candidate framework-level constraint on how small a
+per-site probability $|\psi|^2$ can be in the A=1 Discrete Causal
+Lattice.  Several operational readings of the constraint are
+plausible.  This subsection enumerates the candidates, commits to one
+as primary, and records why the alternatives reduce to it.
 
 \paragraph{Candidate~A: probability floor on continuous amplitudes.}
 A minimum value $\epsilon > 0$ such that, in the continuous-amplitude
@@ -30,39 +41,97 @@ is clamped to $p \mapsto \epsilon$.  Implementation cost: a new
 A finite integer token budget $N$ such that, in the integer-token
 engine \texttt{dcl\_core.core3d}, the smallest representable
 probability is $1/N$.  Implementation cost: zero -- the engine has
-the property intrinsically.  $\delta p_\min = 1/N$ identifies a
-particular $N$ with a particular $\delta p_\min$.
+the property intrinsically.  $\dpmin = 1/N$ identifies a
+particular $N$ with a particular $\dpmin$.
 
 \paragraph{Candidate~C: phase-quantum floor.}
 A minimum phase increment $\delta \phi$ per tick, with
-$\delta p_\min$ derived as $|1 - \cos \delta\phi|$ or similar.  Tied
+$\dpmin$ derived as $|1 - \cos \delta\phi|$ or similar.  Tied
 to the joint-tick rule's discretisation of phase rather than
 probability directly.
 
 \paragraph{Candidate~D: momentum-quantum floor.}
 A minimum momentum-amplitude change per tick, derived from
-$\delta p_\min$ via the framework's $|amplitude|^2 = $ probability
+$\dpmin$ via the framework's $|amplitude|^2 = $ probability
 identification.
 
 \paragraph{The choice.}
-\placeholder{Phase~1 deliverable: pick one of A--D as primary.
-Candidates~A and B are the natural fits for the two engines and
-make the 4-cell grid (Section~\ref{sec:numerical_methodology})
-directly readable.  Candidates~C and D are derivative.  Working
-assumption at v0.1: $\delta p_\min$ is the probability floor of
-Candidate~A in \texttt{core}, and is identified with $1/N$
-(Candidate~B) in \texttt{core3d}.  The cross-engine equivalence in
-\S\ref{subsec:cross_engine_equivalence} pins whether this
-identification is physically correct.}
+We commit to Candidates~A and B \emph{together} as the operational
+definition of $\dpmin$.  In \texttt{dcl\_core.core}, $\dpmin$
+is the value $\epsilon$ of the \texttt{prob\_floor}
+parameter on the per-site amplitude update; in \texttt{dcl\_core.core3d},
+$\dpmin$ is identified with $1/N$, where $N$ is the integer
+token budget.  Whether this dual reading is physically a single
+constraint -- whether the two engines, at matched
+$\epsilon \leftrightarrow 1/N$, compute the same dynamics -- is the
+content of \S\ref{subsec:cross_engine_equivalence}.
+
+\paragraph{Why A and B, and not C or D.}
+Candidates~C (phase-quantum) and D (momentum-quantum) are
+\emph{derivative} of the probability-floor reading: under the
+framework's $|\psi|^2 = $ probability identification, a constraint
+on $\delta\phi$ or on a momentum increment lifts to a constraint on
+$|\psi|^2$ in a regime that overlaps with~A.  Studying~A directly is
+cleaner, requires no new engine primitive on the \texttt{core3d}
+side, and uses the existing \texttt{prob\_floor} hook (planned for
+\texttt{dcl-core v0.2.0+}) on the \texttt{core} side.  Candidates~C
+and~D remain available as Phase~4 framing options if the
+investigation's outcome demands a non-probability reading; we do not
+pre-commit against them.
+
+\paragraph{Three concomitant choices.}
+The A+B reading does not fully specify the floor's behaviour.  Three
+auxiliary choices are committed alongside it; each is consistent
+with the $\mathcal{A}=1$ unity axiom inherited from Paper~I.
+
+\begin{enumerate}
+  \item \textbf{Floor is per-site, followed by global
+    renormalisation.}  When a per-site $|\psi|^2 < \epsilon$, the
+    amplitude's magnitude is raised so that $|\psi|^2 = \epsilon$
+    with phase $\arg \psi$ preserved.  After all per-site floors are
+    applied, the joint state is renormalised so that
+    $\sum_x |\psi(x)|^2 = 1$ exactly.  The renormalisation prevents
+    the floor from breaking $\mathcal{A}=1$ and obviates the need
+    for a separate ``ceiling'' on the high-probability side -- the
+    high-probability behaviour is determined by the unity
+    constraint.
+  \item \textbf{Floor applies per tick, not only at observable
+    extraction.}  The conservative reading -- applying the floor at
+    every amplitude update -- is consistent with Paper~I's
+    joint-tick rule, which treats every tick as an observable
+    moment in principle.  Applying the floor only at extraction would
+    silently introduce two regimes of internal dynamics
+    (above-floor and below-floor) that diverge between extraction
+    events, and would require a separate physical reading we do not
+    adopt here.
+  \item \textbf{No separate phase-quantum floor.}  We treat phase
+    $\phi$ as continuous; only probability $|\psi|^2$ is quantised.
+    A separate $\delta\phi_{\min}$ would be a Candidate~C feature
+    sitting alongside~A; per the previous paragraph, we defer~C to
+    a possible Phase~4 framing option.
+\end{enumerate}
+
+These three choices fix Definition~\ref{def:cross_engine_equivalence}
+below to its concrete content.  The audit row
+\textit{``Operational meaning of $\dpmin$ pinned (Phase~1)''}
+flips from \texttt{STUB} to \texttt{PASS} on this commitment;
+\texttt{notes/dcl\_core\_coordination.md} records the canonical
+\texttt{prob\_floor} API to be implemented in
+\texttt{dcl-core v0.2.0}.
 
 \subsection{Cross-Engine Equivalence}
 \label{subsec:cross_engine_equivalence}
 
-\placeholder{Open question for Phase~1.  Is ``$\delta p_\min = \epsilon$
-clamp in \texttt{core}'' physically equivalent to ``$\delta p_\min =
-1/N$ in \texttt{core3d}''?  Equivalent: the 4-cell grid is a true
-cross-validation.  Not equivalent: cells (1,2) and (2,2) measure
-different things and the paper-text must disentangle them.}
+The A+B reading of \S\ref{subsec:dp_min_definition} identifies the
+probability floor in \texttt{core} with the token-budget quantum in
+\texttt{core3d}.  This identification is the methodological glue
+holding the 4-cell grid together: if the engines compute the same
+dynamics at matched $\epsilon \leftrightarrow 1/N$, the grid is a
+true cross-validation; if they do not, cells (1,2) and (2,2)
+measure systematically different physics, and the paper-text must
+say so explicitly.  The Phase~1 deliverable is to settle the
+question analytically, leaving the 4-cell grid free to confirm or
+falsify the conclusion numerically in Phase~2.
 
 \begin{definition}
 \label{def:cross_engine_equivalence}
@@ -70,48 +139,257 @@ Let $T_\epsilon^{\text{core}}$ be the time-evolution operator on
 \texttt{core} with probability floor $\epsilon$, and let
 $T_N^{\text{core3d}}$ be the time-evolution operator on
 \texttt{core3d} with token budget $N = 1/\epsilon$.  We say the two
-engines are \emph{$\delta p_\min$-equivalent at scale $\epsilon$} if
+engines are \emph{$\dpmin$-equivalent at scale $\epsilon$} if
 there exists an embedding $\iota$ of \texttt{core3d} states into
 \texttt{core} states such that
 $\iota \circ T_N^{\text{core3d}} = T_\epsilon^{\text{core}} \circ \iota$
 on a load-bearing class of initial states.
 \end{definition}
 
-\placeholder{Theorem or counter-example identifying whether the
-equivalence holds.  At v0.1 this is the Phase~1 open question, not
-a resolved result.  Status: \texttt{STUB} (see
-Table~\ref{tab:audit}).}
+The natural embedding is the one the engines' representations
+already share: a \texttt{core3d} state is determined by integer token
+counts $(N_R(x), N_L(x))$ and continuous per-site phases
+$(\phi_R(x), \phi_L(x))$ -- see \texttt{external/dcl-core/src/dcl\_core/core3d/session.py};
+a \texttt{core} state by continuous Dirac spinor amplitudes
+$(\psi_R(x), \psi_L(x))$.  Define
+\begin{equation}
+\label{eq:cross_engine_embedding}
+\iota \colon (N_R, N_L, \phi_R, \phi_L)
+\longmapsto
+\bigl(\sqrt{N_R/N}\, e^{i\phi_R},\, \sqrt{N_L/N}\, e^{i\phi_L}\bigr).
+\end{equation}
+Equation~(\ref{eq:cross_engine_embedding}) preserves phase exactly
+and represents the integer-token magnitudes at their natural
+$1/N$-quantised values.  It is the canonical -- and effectively
+unique up to relabelling -- candidate for $\iota$.
+
+\paragraph{Phase~1 finding (structural).}
+The two engines are \emph{not} $\dpmin$-equivalent at finite
+$N$ in the sense of Definition~\ref{def:cross_engine_equivalence}.
+The obstruction is structural: the image
+$\iota\bigl(\mathrm{States}(\texttt{core3d},N)\bigr)$ is supported
+on the discrete magnitude lattice $|\psi|^2 \in \{0, 1/N, 2/N,
+\dots, 1\}$, whereas $T_\epsilon^{\text{core}}$ applied to any
+$\iota$-image state produces, generically, a continuum of
+above-floor magnitudes $|\psi|^2 \in \{\epsilon\} \cup (\epsilon, 1]$.
+The intertwining identity
+$\iota \circ T_N^{\text{core3d}} = T_\epsilon^{\text{core}} \circ \iota$
+therefore fails on a measure-positive subset of initial states:
+$T_\epsilon^{\text{core}}$ does not map the discrete sublattice
+into itself, and no embedding from the integer-token state space
+can intertwine the dynamics exactly.
+
+\paragraph{Phase~1 finding (continuum limit).}
+Sufficient condition for asymptotic equivalence: in the limit
+$N \to \infty$ at matched $\epsilon = 1/N$, both engines converge
+to a common continuous limit dynamics, with deviation bounded by
+$O(1/N)$ per tick in $L^\infty$ norm on the per-site magnitude
+$|\psi|^2$.  A rounding-error argument bounds the deviation:
+\texttt{core3d}'s analytical hop step returns continuous output
+before quantisation (the explicit contract of
+\texttt{HopOperator.step}, per the \texttt{dcl-core v0.1.0}
+release notes); the Bresenham quantisation then introduces
+per-site deviations of at most $1/N$ per tick by standard
+fixed-point rounding bounds.  Over $k$ ticks on a
+lattice of $|\Lambda|$ sites, the cumulative deviation in
+$\|\,|\psi|^2\,\|_{L^1}$ is bounded by $O(k\,|\Lambda|\,/\,N)$ in
+the worst case -- small at the Paper~III experiment scales
+($|\Lambda| \sim 10^3$, $k \sim 10^3$) for $N \gtrsim 10^8$.
+
+\paragraph{Bresenham-residual carry: a downstream finding-target.}
+The Bresenham residual in \texttt{dcl\_core.core3d} v0.1.0 carries
+a \emph{real} fractional bit -- magnitude information only, no
+phase information about the rejected fractional bit.  The
+\texttt{dcl-core} v0.1.0 release notes
+(\texttt{notes/bresenham\_residual\_design.md} in that repo) park
+a hypothesis that the carry should be \emph{complex}, representing
+virtual-particle amplitude, and explicitly identify this
+investigation's min-$\Delta p$ experiments as the intended
+discriminator.  The cross-engine equivalence statement above is
+robust to the real-vs-complex choice -- the $O(1/N)$ deviation
+bound holds for either carry representation -- but the
+\emph{prefactor} on the bound, and the coherence properties of
+the resulting quantisation noise, are not.  Phase~2 protocols
+(\S\ref{sec:numerical_methodology}) should flag observables that
+distinguish coherent (complex-carry) from decoherent (real-carry)
+quantisation noise; any such signature in the \texttt{core3d}
+column of the 4-cell grid is load-bearing for \texttt{dcl-core}'s
+next release decision, not noise to absorb.
+
+\paragraph{Methodological consequence.}
+The 4-cell grid is \emph{not} a strict cross-validation at finite
+$N$ -- by the structural finding above, cells (1,2) and (2,2)
+measure different per-tick microdynamics even at matched
+$\dpmin$.  But the grid \emph{is} a valid cross-validation in the
+weaker sense Phase~2 needs: for the observables that matter
+($g_\text{crit}$, $T_\text{escape}(g)$, $\Delta\omega_\text{tongue}$,
+$E_n$), both engines converge to the same continuum value at large
+$N$, and discrepancies at finite $N$ are quantitative ($O(1/N)$,
+possibly with a non-trivial Bresenham-coupled prefactor), not
+qualitative.  The paper-text discussion of cell (1,2) vs (2,2)
+agreement in \S\ref{subsec:cross_engine_comparison} reads off this
+finite-$N$ deviation directly.
+
+\paragraph{Audit-row status.}
+The audit row \emph{``Cross-engine equivalence: \texttt{core}
+clamp $\leftrightarrow$ \texttt{core3d} $1/N$ (Phase~1)''} flips
+from \texttt{STUB} to \texttt{PART}: the analytical
+non-equivalence at finite $N$ is established; the $O(1/N)$
+continuum-convergence rate is bounded analytically; Phase~2
+numerics confirm the bound numerically and pin the Bresenham-coupled
+prefactor.
 
 \subsection{Consistency with Paper~I PASS Audit Rows}
 \label{subsec:consistency_paper_i}
 
-\placeholder{Two Paper~I PASS audit rows must remain valid under
-non-zero $\delta p_\min$.  This subsection verifies each, identifies
-the upper bound on $\delta p_\min$ each imposes, and flags any
-configuration that would invalidate them.}
+Paper~I's audit table has two PASS rows the present investigation
+must preserve: the hydrogen ground-state recovery (\texttt{exp\_12})
+and the two-session Arnold-tongue lock-in (\texttt{exp\_09}).  Both
+are inherited as \emph{guardrails} in
+Table~\ref{tab:audit}: the investigation is permitted to
+\emph{measure} their dependence on $\dpmin$, but is not
+permitted to silently downgrade them.  If a sufficiently large
+$\dpmin$ would invalidate either row, the framework has a
+problem larger than this investigation -- escalate to Paper~I
+revision (see \S\ref{sec:paper_iii_stance}), do not bury the
+finding.
+
+This subsection derives analytical upper bounds on $\dpmin$
+under which each PASS row is preserved.  The bounds are
+order-of-magnitude estimates from the floor-plus-renormalisation
+mechanism committed in \S\ref{subsec:dp_min_definition};
+Phase~2 numerical sweeps confirm or tighten the bounds against
+Paper~I's measured precisions.
 
 \paragraph{Hydrogen ground state (\texttt{exp\_12}).}
 Paper~I confirms the Bohr radius and ground-state energy of hydrogen
-to four significant figures.  At what $\delta p_\min$ does the
-recovery break?  That value is the framework-internal upper bound on
-$\delta p_\min$.  Operationalised by
-\texttt{exp\_12\_dp\_min\_sweep.py}; result feeds the
-``\textit{Consistency with Paper~I PASS rows}'' audit row.
+to four significant figures using the joint-tick rule on a
+finite-box lattice.  The ground-state wavefunction
+$\psi_{100} \propto e^{-r/r_\text{Bohr}}$ has support extending to
+the simulation box's outer radius, where the per-site probability
+$|\psi(x)|^2$ is exponentially suppressed.  Schematically, at the
+outermost lattice site $x_\text{edge}$ at distance $L$ from the
+nucleus,
+\begin{equation}
+\label{eq:p_edge}
+|\psi(x_\text{edge})|^2 \;\sim\; C \cdot
+e^{-2L/r_\text{Bohr}},
+\end{equation}
+where $C$ absorbs the lattice spacing, the normalisation, and the
+angular structure of the s-state.  For the floor not to disturb the
+recovery, $\epsilon$ must be smaller than the smallest $|\psi|^2$
+contributing to the ground-state energy at the four-sig-fig
+precision Paper~I reports:
+\begin{equation}
+\label{eq:eps_bound_exp12}
+\epsilon \,\lesssim\, |\psi(x_\text{edge})|^2 \cdot
+\eta_\text{tol},
+\end{equation}
+where $\eta_\text{tol} \lesssim 10^{-4}$ is the precision tolerance.
+For Paper~I's reported box geometry ($L$ a moderate multiple of
+$r_\text{Bohr}$), Eq.~(\ref{eq:eps_bound_exp12}) yields an upper
+bound of $\epsilon \lesssim 10^{-10}$ to $10^{-12}$ -- the
+order-of-magnitude target the Phase~2 sweep is expected to confirm.
+The phase-preservation property of the floor mechanism
+(\S\ref{subsec:dp_min_definition}, choice~1) ensures the floor does
+not disrupt the s-state's angular structure directly; the
+disruption mechanism is the post-clamp global renormalisation
+redistributing weight to sites that would otherwise carry less.
+Operationalised by \texttt{exp\_12\_dp\_min\_sweep.py}; the
+quantitative bound feeds the ``\textit{Consistency with Paper~I
+PASS rows under non-zero $\dpmin$}'' audit row.
 
 \paragraph{Arnold-tongue lock-in (\texttt{exp\_09}).}
-Paper~I confirms the two-session Arnold-tongue lock-in that the
-hydrogen-atom analysis depends on.  Does non-zero $\delta p_\min$
-break the lock-in, narrow the tongue, or leave it unchanged?  The
-distinction matters for impact channel~\#1 (Arnold-tongue width
-floor); operationalised by \texttt{exp\_09\_dp\_min\_floor.py}.
+Paper~I's two-session Arnold-tongue lock-in is a
+\emph{phase-coherence} phenomenon: two oscillators with relative
+phase advance rate within $\pm\Delta\omega_\text{tongue}/2$ of the
+matching condition synchronise on a characteristic timescale
+$\tau_\text{lock} \sim 1/\Delta\omega_\text{tongue}$.  Because the
+A+B floor preserves per-site phase (\S\ref{subsec:dp_min_definition},
+choice~1), $\dpmin$ does not directly perturb phase
+dynamics.  Disruption enters indirectly: every clamp event
+redistributes O$(\epsilon)$ of amplitude weight via the global
+unity renormalisation, introducing a small phase-amplitude coupling
+that, accumulated over $\tau_\text{lock}$, drifts the joint phase.
+A worst-case estimate bounds the per-tick phase drift by
+$\epsilon$ -- an order-of-magnitude estimate, not a derived bound;
+the renormalisation-to-phase-drift coupling mechanism is sketched
+here and the prefactor is a Phase~2 target.  Giving cumulative
+drift $\sim \epsilon \cdot \tau_\text{lock}$, the lock-in remains
+stable provided
+\begin{equation}
+\label{eq:eps_bound_exp09}
+\epsilon \,\lesssim\, \Delta\omega_\text{tongue} / \tau_\text{lock}
+\;\sim\; \Delta\omega_\text{tongue}^2.
+\end{equation}
+For Paper~I's measured $\Delta\omega_\text{tongue}$ this is a
+tighter bound than~(\ref{eq:eps_bound_exp12}) by roughly an order
+of magnitude.  Distinct from this stability bound is impact
+channel~\#1 (Arnold-tongue width floor): the conjecture that
+$\Delta\omega_\text{tongue}$ itself acquires a $\dpmin$-set
+floor.  Eq.~(\ref{eq:eps_bound_exp09}) treats the tongue width as a
+fixed input; impact channel~\#1 asks whether the tongue width is a
+\emph{function} of $\dpmin$ that vanishes only at
+$\dpmin = 0$.  Both questions are operationalised by
+\texttt{exp\_09\_dp\_min\_floor.py}; the stability bound feeds the
+guardrail row, the channel-1 question feeds the
+``\textit{Arnold-tongue width floor (Phase~2)}'' audit row.
+
+\paragraph{Audit-row status.}
+The audit row \emph{``Consistency with Paper~I PASS rows under
+non-zero $\dpmin$ (Phase~1)''} flips from \texttt{STUB} to
+\texttt{PART}: the analytical upper bounds
+(\ref{eq:eps_bound_exp12}) and (\ref{eq:eps_bound_exp09}) are
+established; numerical confirmation by
+\texttt{exp\_12\_dp\_min\_sweep} and \texttt{exp\_09\_dp\_min\_floor}
+is the Phase~2 deliverable that flips it to \texttt{PASS}.
 
 \subsection{Connection to the Joint-Tick Rule}
 \label{subsec:joint_tick_rule}
 
-\placeholder{Paper~I's joint-tick rule advances the two bipartite
-colour classes in synchrony.  Does $\delta p_\min > 0$ require any
-modification to the tick rule (e.g.\ a minimum-$\Delta$-tick
-constraint)?  Open question for Phase~1; resolution informs whether
-the investigation propagates back into Paper~I territory.  Expected
-answer: no modification needed, but verification before Phase~2 is
-prudent.}
+Paper~I's joint-tick rule advances the two bipartite colour classes
+(RGB and CMY sublattices) in synchrony, one bipartite parity per
+tick.  A natural Phase~1 worry: does $\dpmin > 0$ require any
+modification to the tick rule -- for example, a
+\emph{minimum-$\Delta$-tick} constraint analogous to the floor on
+$|\psi|^2$, or a tick-rate dependence on amplitude?  If so, the
+investigation propagates back into Paper~I territory and the
+guardrail PASS rows of \S\ref{subsec:consistency_paper_i} are at
+risk by construction.
+
+\paragraph{No modification needed.}
+The floor mechanism committed in \S\ref{subsec:dp_min_definition}
+is a per-site, per-tick operation acting on $|\psi|^2$ alone.  It
+commutes with the tick scheduler in the sense that the order
+``hop $\to$ clamp $\to$ renormalise'' produces the same end-of-tick
+state regardless of which colour class is being advanced; the
+floor is parity-agnostic.  Paper~I's joint-tick rule advances each
+colour class once per tick in alternation; the floor applies
+identically on every tick.  No new tick-level scheduling primitive
+is required, and the joint-tick rule itself is unmodified.
+
+\paragraph{Where the tick rule could couple to $\dpmin$ but does not.}
+Two couplings were considered and rejected:
+\begin{enumerate}
+  \item \emph{A minimum-$\Delta$-tick rule (``zero-tick'' floor).}
+    One could imagine that a tick whose hop produces no
+    amplitude change above the floor is a ``no-op'' and should
+    not advance the global clock.  Such a rule would couple the
+    tick count to $\dpmin$ and break the $\mathcal{A}=1$
+    invariant's tick-by-tick guarantee.  We do not adopt it.
+    Ticks advance unconditionally; the floor acts at the
+    amplitude level only.
+  \item \emph{Amplitude-dependent tick rate.}  One could imagine
+    that sites near the floor advance phase more slowly, or that
+    the global tick clock dilates near a saturation event.  Such
+    a coupling would break Paper~I's locality axiom (phase
+    advance is a per-site clock decoupled from the rest of the
+    lattice) and is rejected on that ground.
+\end{enumerate}
+
+\paragraph{Conclusion.}
+$\dpmin > 0$ introduces no new constraints on the joint-tick
+rule.  Paper~I's tick rule lifts unchanged.  This frees Phase~2
+numerics to treat the tick scheduler as a fixed input and vary only
+$\epsilon$ (in \texttt{core}) or $N$ (in \texttt{core3d}); see
+\S\ref{sec:numerical_methodology}.

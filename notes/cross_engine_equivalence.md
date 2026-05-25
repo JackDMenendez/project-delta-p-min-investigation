@@ -1,6 +1,10 @@
 # Cross-Engine Equivalence
 
-**Status:** DRAFT (open question for Phase 1)
+**Status:** STABLE (Phase 1 finding landed 2026-05-24 in
+`paper/sections/theoretical_foundations.tex` §subsec:cross_engine_equivalence;
+audit row "Cross-engine equivalence" flipped STUB → PART).  Finding:
+**non-equivalence at finite $N$**, **$O(1/N)$ continuum-limit
+equivalence** as $N \to \infty$ at matched $\epsilon = 1/N$.
 **Purpose:** Working space for resolving whether
 `dcl_core.core`'s clamp-based $\delta p_\min$ is physically
 equivalent to `dcl_core.core3d`'s token-granularity
@@ -64,22 +68,40 @@ either confirms or falsifies it.
 
 ## Argument against equivalence (a priori)
 
-Two structural differences could break the equivalence:
+> **Correction 2026-05-24:** the original draft of this section
+> claimed that `core3d`'s "token-level state has no continuous phase
+> to preserve".  This is **wrong**.  Per `dcl_core.core3d`'s v0.1.0
+> `session.py` docstring, the state representation is
+> $\psi(x) = \sqrt{N(x)/N_\text{units}} \, e^{i \phi(x)}$, with
+> $\phi(x)$ a continuous per-site `float64` phase.  Both engines
+> preserve phase exactly through the floor mechanism; the structural
+> obstruction to equivalence is the discrete magnitude lattice
+> $|\psi|^2 \in \{k/N\}$, not phase loss.  See the Phase 1 finding
+> in `paper/sections/theoretical_foundations.tex`
+> §subsec:cross_engine_equivalence for the corrected analysis.
 
-1. **Phase coherence at the floor.**  `core` preserves phase
-   explicitly when clamping (renormalises $|\psi|^2$ to $\epsilon$,
-   keeps $\arg \psi$).  `core3d` does no such thing -- the token-
-   level state has no continuous phase to preserve.  At
-   $\delta p_\min$-saturated states, `core` retains coherence
-   information that `core3d` discards.
-2. **Conservation under collision.**  `core3d`'s Bresenham
-   residual carries a fractional-bit that gets cashed in at the next
-   tick -- this is a genuine engine-architectural choice with no
-   `core` analogue.  At small $N$ the residual may dominate the
-   floor-induced behaviour.
+The structural difference that breaks finite-$N$ equivalence is the
+discrete vs continuous magnitude representation:
 
-If either of these breaks equivalence, the two engines' grid columns
-measure different physics and the paper must say so explicitly.
+1. **Discrete vs continuous magnitudes.**  `core` produces
+   continuous $|\psi|^2 \in [\epsilon, 1]$ above the floor; `core3d`
+   produces discrete $|\psi|^2 \in \{0, 1/N, 2/N, \ldots, 1\}$.
+   The image of any embedding $\iota$ of `core3d` states into
+   `core` states lies on the discrete sublattice, but
+   $T_\epsilon^{\text{core}}$ does not preserve that sublattice.
+   Therefore $\iota \circ T_N^{\text{core3d}} = T_\epsilon^{\text{core}} \circ \iota$
+   fails on a measure-positive subset of initial states (Phase 1
+   structural finding).
+2. **Bresenham residual carry (real vs complex).**  `core3d`'s
+   Bresenham residual carries a fractional-bit forward at each
+   tick -- a genuine engine-architectural choice with no `core`
+   analogue.  In v0.1.0 the carry is *real* (magnitude information
+   only); the v0.1.0 release notes park a hypothesis that it
+   should be *complex* (carrying phase information about the
+   rejected fractional bit), to be discriminated by this
+   investigation's min-$\Delta p$ experiments.  The real-vs-complex
+   choice affects the *prefactor* on the $O(1/N)$ continuum-limit
+   deviation, not its order.
 
 ## Empirical test
 

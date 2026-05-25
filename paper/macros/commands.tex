@@ -24,8 +24,11 @@
 % \long\def\todomark#1{}
 % \long\def\placeholder#1{}
 
-% Add framework-specific shorthand below.  Keep names short, semantic, and
-% consistent across sections.  Examples:
-%   \newcommand{\R}{\mathbb{R}}                          % a math symbol
-%   \newcommand{\op}[1]{\hat{#1}}                        % a wrapper
-%   \newcommand{\eqdef}{\stackrel{\mathrm{def}}{=}}      % a relation
+% Framework-specific shorthand.
+
+% \dpmin -- the minimum probability quantum, the central symbol of this
+% investigation.  Wraps \min in braces because a bare \min in subscript
+% position (\delta p_\min) is parsed by TeX as \delta p_\mathop{...}
+% and triggers a "Missing { inserted" fatal error.  Use \dpmin instead
+% of writing \delta p_\min directly.
+\newcommand{\dpmin}{\delta p_{\min}}

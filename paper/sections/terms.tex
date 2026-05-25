@@ -46,7 +46,7 @@ time.}
 \item[\texttt{dcl-mathematics}]
    Foundations-mathematics support repository of the series.  Sections
    7-8 (discrete-to-continuum limit operators; Boltzmann motivating
-   example) are potential downstream consumers if $\delta p_\min$
+   example) are potential downstream consumers if $\dpmin$
    enters the limit machinery structurally (Outcomes~C/D in
    \S\ref{subsec:four_outcomes}).
 
@@ -86,7 +86,7 @@ time.}
 \item[Continuous-amplitude engine]
    \texttt{dcl\_core.core}: amplitudes are floating-point complex
    numbers; probabilities are $|amplitude|^2$.  In this investigation,
-   the column of the 4-cell grid where $\delta p_\min$ is implemented
+   the column of the 4-cell grid where $\dpmin$ is implemented
    as a clamp (\texttt{prob\_floor} parameter).
 
 \item[Cross-engine equivalence]
@@ -94,13 +94,13 @@ time.}
    $\epsilon$ produces the same physics as \texttt{core3d} with
    token budget $N = 1/\epsilon$.  Equivalent: the 4-cell grid is
    a true cross-validation.  Not equivalent: the two engines'
-   $\delta p_\min$-implementations are physically distinct
+   $\dpmin$-implementations are physically distinct
    phenomena that the paper-text must disentangle.
 
 \item[4-cell grid]
    The Phase~2 experimental design: two engines crossed with two
-   $\delta p_\min$ regimes ($\delta p_\min \approx 0$ vs
-   $\delta p_\min > 0$).  Four cells, each receiving the full sweep
+   $\dpmin$ regimes ($\dpmin \approx 0$ vs
+   $\dpmin > 0$).  Four cells, each receiving the full sweep
    of \texttt{exp\_09 / exp\_12 / exp\_18}.  See
    \S\ref{subsec:four_cell_grid}.
 
@@ -113,7 +113,7 @@ time.}
 
 \item[Impact channel]
    One of five (mostly numbered) paths by which a non-zero
-   $\delta p_\min$ could enter Paper~III's derivation: (1)
+   $\dpmin$ could enter Paper~III's derivation: (1)
    Arnold-tongue width floor; (2) \texttt{exp\_18} implementation;
    (3) atomic ISCO redefinition; (4) observational predictions
    sharpening; (5) $d^3$ scaling surviving as a multiplicative
@@ -123,10 +123,10 @@ time.}
 \item[Integer-token engine]
    \texttt{dcl\_core.core3d}: probability is represented as an integer
    token count divided by a fixed budget $N$.  The smallest
-   representable probability is $1/N$; $\delta p_\min$ is intrinsic.
+   representable probability is $1/N$; $\dpmin$ is intrinsic.
    Built on Bresenham residual (fractional-bit carry) for
    conservation.  In this investigation, the column of the 4-cell
-   grid where $\delta p_\min$ is intrinsic to engine choice
+   grid where $\dpmin$ is intrinsic to engine choice
    (parameter $N$).
 
 \item[Phase~1 / Phase~2 / Phase~3 / Phase~4]
@@ -140,12 +140,12 @@ time.}
    The parameter added to \texttt{dcl\_core.core} in this
    investigation's coordination output.  Clamps per-site probability
    to $\geq \epsilon$.  Planned release: \texttt{dcl-core v0.2.0}.
-   Identified with $\delta p_\min$ under Candidate~A of
+   Identified with $\dpmin$ under Candidate~A of
    \S\ref{subsec:dp_min_definition}.
 
 \item[Token budget ($N$)]
    The parameter to \texttt{dcl\_core.core3d}'s session constructor
    that fixes the total number of integer tokens, hence
-   $\delta p_\min = 1/N$.  Intrinsic to the integer-token engine;
+   $\dpmin = 1/N$.  Intrinsic to the integer-token engine;
    no new parameter needed.
 \end{description}
