@@ -61,12 +61,17 @@ Properties:
    step prevents `prob_floor` from breaking the $\mathcal{A} = 1$
    axiom.
 
-## Release plan: dcl-core v0.2.0
+## Release plan: dcl-core v0.2.1
 
-Target release: `dcl-core v0.2.0`.  Additive (no breaking changes
-to existing API); minor-version bump per semver.
+**CORRECTION (2026-06-09).**  `dcl-core v0.2.0` shipped on 2026-06-07
+WITHOUT `prob_floor` -- it carried the cross-validation layer and the
+core3d two-frame naming retrofit instead.  `prob_floor` ships in
+**`dcl-core v0.2.1`**, released as a PATCH (it is purely opt-in and
+backward-compatible -- `prob_floor=None` is bit-for-bit the v0.2.0
+engine -- so it does not warrant the MINOR this note originally
+assumed).  Pin against `@v0.2.1`.
 
-Deliverables in v0.2.0:
+Deliverables in v0.2.1:
 
 - `prob_floor` parameter on `dcl_core.core.CausalSession`.
 - Unit tests in `tests/` verifying:
@@ -96,13 +101,14 @@ The specific sequence for this investigation:
    experiment stubs printing STUB until the parameter ships.
    *(Current state at v0.1.)*
 2. **`dcl-core` work:** implement the parameter per the API
-   above; pass unit tests; tag v0.2.0; Zenodo-deposit; cross-list
-   to the series community.
+   above; pass unit tests; tag v0.2.1; Zenodo-deposit; cross-list
+   to the series community.  *(Done 2026-06-09: parameter + tests
+   landed; tag/deposit pending.)*
 3. **This investigation:** bump `virtual-env-requirements.txt` pin
-   from `dcl_core @main` to `dcl_core @v0.2.0`.  Reactivate the
+   from `dcl_core @main` to `dcl_core @v0.2.1`.  Reactivate the
    experiment scripts (replace STUB bodies with real
    implementations).  Run Phase 2.
-4. **Paper III:** bump `dcl_core` pin from v0.1.x to v0.2.0.
+4. **Paper III:** bump `dcl_core` pin from v0.1.x to v0.2.1.
    Refresh paper-text per
    [[paper_iii_blocking_relationship]] outcome mapping.
 5. **(Conditional)** Other consumers (`dcl-mathematics`,

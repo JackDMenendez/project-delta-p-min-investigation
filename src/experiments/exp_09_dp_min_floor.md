@@ -22,7 +22,7 @@ $\Delta\omega_\text{tongue}$ as a function of $\delta p_\min$.
   (2,*).
 - **$\delta p_\min$ sweep.**  Log-spaced from $10^{-10}$ to $1/4$,
   approximately one decade per step.  For `core`, this maps to the
-  `prob_floor` parameter (requires dcl-core v0.2.0+).  For `core3d`,
+  `prob_floor` parameter (requires dcl-core v0.2.1+).  For `core3d`,
   this maps to the token budget $N = 1/\delta p_\min$.
 - **Protocol parameters.**  Inherited from Paper I's `exp_09`:
   lattice size, observation duration, frequency-detuning range.  No
@@ -57,8 +57,9 @@ $\Delta\omega_\text{tongue}$ as a function of $\delta p_\min$.
 ## Pending
 
 This experiment is not runnable at v0.1.  The `prob_floor` parameter
-on `dcl_core.core` ships in the planned dcl-core v0.2.0; until that
-release, cells (1,*) cannot be measured.  Cells (2,*) on `core3d` can
+on `dcl_core.core` ships in dcl-core v0.2.1 (v0.2.0 shipped without
+it); until this investigation pins `@v0.2.1`, cells (1,*) cannot be
+measured.  Cells (2,*) on `core3d` can
 in principle be measured now, but the cross-cell comparison requires
 all four; running half the grid in isolation is not informative.
 
